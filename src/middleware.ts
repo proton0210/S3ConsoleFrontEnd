@@ -21,6 +21,8 @@ const publicRoutes = [
   "/api/legal/current-versions",
   "/blog",
   "/blog/(.*)",
+  "/team",
+  "/team/(.*)",
 ];
 const isPublic = createRouteMatcher(publicRoutes);
 

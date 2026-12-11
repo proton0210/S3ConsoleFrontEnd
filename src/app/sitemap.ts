@@ -1,5 +1,6 @@
 import { getBlogPosts } from "@/lib/blog";
 import { allDocsPages } from "@/lib/docs";
+import { INTERNS } from "@/lib/team";
 import { MetadataRoute } from "next";
 
 /**
@@ -88,6 +89,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...blogEntries,
+
+    // Team
+    {
+      url: `${baseUrl}/team`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    ...INTERNS.map((intern) => ({
+      url: `${baseUrl}/team/${intern.slug}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    })),
 
     // Public security and Marketplace disclosures
     {

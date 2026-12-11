@@ -42,6 +42,7 @@ const NAV = [
       { label: "Pricing", href: "/pricing" },
       { label: "Download", href: "/downloads" },
       { label: "Blog", href: "/blog" },
+      { label: "Team", href: "/team" },
     ],
   },
   {

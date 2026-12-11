@@ -287,9 +287,24 @@
 .hero-rise { animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .hero-rise-soft { animation: hero-rise-soft 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
+/* Team pages: portraits are unveiled bottom-up and captions fade in on load.
+   In CSS for the same reason as the hero: they paint before hydration. */
+@keyframes team-unveil {
+  from { clip-path: inset(100% 0 0 0 round 24px); }
+  to { clip-path: inset(0 0 0 0 round 24px); }
+}
+@keyframes team-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.team-unveil { animation: team-unveil 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.team-fade { animation: team-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
   .hero-rise-soft,
+  .team-unveil,
+  .team-fade,
   .animate-marquee,
   .animate-shine,
   .animate-shine-once,
