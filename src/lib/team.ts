@@ -20,6 +20,7 @@ export type Intern = {
   photoPosition: string;
   role: string;
   platform: "Windows" | "macOS";
+  linkedin: string;
   /** Meta description for the profile page (under 160 characters). */
   description: string;
   /** One line for the team grid. */
@@ -50,6 +51,7 @@ export const INTERNS: Intern[] = [
     photoPosition: "50% 18%",
     role: "QA & Technical Writing Intern",
     platform: "Windows",
+    linkedin: "https://www.linkedin.com/in/aditi-dange-1a8585369",
     description:
       "Aditi Dange tested Buckets against live AWS environments for twelve weeks, covering S3 security, CloudFront, S3 Vectors and Amazon Bedrock.",
     highlight: "Identified a bucket policy template that silently granted public write access.",
@@ -108,6 +110,7 @@ export const INTERNS: Intern[] = [
     photoPosition: "50% 30%",
     role: "QA & Technical Writing Intern",
     platform: "macOS",
+    linkedin: "https://www.linkedin.com/in/anshul-vaibhav-780aba293",
     description:
       "Anshul Vaibhav tested Buckets on macOS for twelve weeks, covering large buckets, sync, S3-compatible storage, Athena, Iceberg and cost reporting.",
     highlight: "Identified stale file sizes in the object list after files changed in S3.",
@@ -170,6 +173,7 @@ export const INTERNS: Intern[] = [
     photoPosition: "50% 22%",
     role: "QA & Technical Writing Intern",
     platform: "Windows",
+    linkedin: "https://www.linkedin.com/in/karthik-280b84331",
     description:
       "Karthik tested Buckets on Windows for twelve weeks, covering S3 versioning, lifecycle rules, access control, recovery and infrastructure-as-code export.",
     highlight: "Identified lifecycle rules failing for buckets in a different AWS Region.",

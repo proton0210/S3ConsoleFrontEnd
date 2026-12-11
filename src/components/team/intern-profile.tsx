@@ -2,6 +2,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaLinkedinIn } from "react-icons/fa6";
 
 import { DrawnRail } from "@/components/team/drawn-rail";
 import { siteConfig } from "@/lib/config";
@@ -53,6 +54,16 @@ export function InternProfile({ intern }: { intern: Intern }) {
             {intern.name}
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">{intern.role} at {siteConfig.publisherName}</p>
+          <a
+            href={intern.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${intern.name} on LinkedIn (opens in a new tab)`}
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <FaLinkedinIn className="h-3.5 w-3.5" aria-hidden />
+            LinkedIn
+          </a>
 
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-6 sm:grid-cols-3">
             <Fact label="Internship" value={INTERNSHIP_DATES} />
