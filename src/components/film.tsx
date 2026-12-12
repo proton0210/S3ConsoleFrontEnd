@@ -254,7 +254,7 @@ export function FilmSection() {
             id="film-title"
             className="mt-5 text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl md:text-5xl"
           >
-            Amazon S3, <span className="text-gradient-brand">understood.</span>
+            S3, <span className="text-gradient-brand">understood.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
             Folder Sync, Drop Zones and AI agents that ask before they write. Plus everything else you do in S3,

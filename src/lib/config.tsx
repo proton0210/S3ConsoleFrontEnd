@@ -1,6 +1,7 @@
 import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { RiInstagramFill } from "react-icons/ri";
 import { TEAM_SEAT_PRICE_USD } from "@/lib/reddit";
+import { COMPATIBLE_PROVIDERS, EVERYWHERE_NOTE, joinNames } from "@/lib/providers";
 
 export const BLUR_FADE_DELAY = 0.15;
 
@@ -17,7 +18,7 @@ const productName =
     : configuredProductName.trim();
 const productDescription =
   process.env.NEXT_PUBLIC_PRODUCT_DESCRIPTION ||
-  "Buckets by ServerlessCreed is a cross-platform desktop client for Amazon S3 and compatible object storage on Mac, Windows, and Linux, for browsing buckets, transferring files, sharing links, and managing multiple AWS accounts. Free 14-day trial, no credit card.";
+  "Buckets by ServerlessCreed is a desktop client for Amazon S3 and S3-compatible storage such as Cloudflare R2, Backblaze B2, Wasabi and MinIO, on Mac, Windows, and Linux. Browse, transfer and share files across accounts and providers. Free 14-day trial, no credit card.";
 
 export const siteConfig = {
   name: productName,
@@ -41,6 +42,17 @@ export const siteConfig = {
     "AWS S3 client Windows",
     "AWS S3 client Linux",
     "S3 GUI for Mac",
+    // S3-compatible providers (claims: docs/MARKETING_CLAIMS_AND_VALIDATION.md)
+    "S3 compatible client",
+    "S3 compatible storage GUI",
+    "Cloudflare R2 client",
+    "Cloudflare R2 GUI",
+    "Backblaze B2 client",
+    "Wasabi S3 client",
+    "MinIO client",
+    "MinIO GUI",
+    "DigitalOcean Spaces client",
+    "Hetzner Object Storage client",
     // Feature-led
     "S3 presigned URL generator",
     "S3 bucket policy generator",
@@ -69,6 +81,10 @@ export const siteConfig = {
     {
       href: "/#features",
       label: "Features",
+    },
+    {
+      href: "/s3-compatible",
+      label: "Providers",
     },
     {
       href: "/pricing",
@@ -184,9 +200,10 @@ export const siteConfig = {
       answer: (
         <span>
           Buckets by ServerlessCreed is an independent desktop app for Amazon
-          S3 and compatible object storage. It brings browsing, transfers,
-          sharing, access control and multi-account sign-in together in one
-          fast app for macOS, Windows and Linux.
+          S3 and S3-compatible storage such as Cloudflare R2, Backblaze B2,
+          Wasabi and MinIO. It brings browsing, transfers, sharing, access
+          control and multi-account sign-in together in one fast app for
+          macOS, Windows and Linux.
         </span>
       ),
     },
@@ -194,9 +211,11 @@ export const siteConfig = {
       question: "How can I get started with Buckets?",
       answer: (
         <span>
-          Download and open Buckets, select an existing AWS CLI profile or sign in
-          through IAM Identity Center, then choose a bucket. Start by browsing
-          objects or transferring a small test file. Your AWS permissions
+          Download and open Buckets. For AWS, select an existing AWS CLI
+          profile or sign in through IAM Identity Center. For other storage,
+          choose S3-compatible, pick your provider&apos;s preset and enter its
+          keys. Then choose a bucket and start by browsing objects or
+          transferring a small test file. The permissions on your credentials
           determine which actions are available.
         </span>
       ),
@@ -208,7 +227,9 @@ export const siteConfig = {
           Everyday object work (upload, download, move, preview, search and
           presigned links) plus bucket administration: versioning, storage
           classes, encryption, Object Lock, CORS, ACLs, bucket and IAM
-          policies, public access blocks, and CloudFront distributions.
+          policies, public access blocks, and CloudFront distributions. On
+          S3-compatible storage, bucket settings appear where the provider
+          supports them; IAM, public access blocks and CloudFront need AWS.
         </span>
       ),
     },
@@ -229,17 +250,30 @@ export const siteConfig = {
       answer: <span>The local search index reflects the S3 Inventory report you last imported. Local index queries do not list objects in S3, but creating and importing reports can incur AWS charges. Storage estimates use bucket size and Standard-tier pricing; they are not a full bill. Cost Explorer data has its own reporting delay and requires permissions; bucket attribution also depends on cost-allocation tags.</span>,
     },
     {
-      question: "Do all features work with every S3-compatible provider?",
-      answer: <span>Support depends on the provider&apos;s API and configuration. Test the operations you need during the trial. AWS services such as Athena, CloudFront, and IAM Identity Center require the corresponding AWS setup and permissions.</span>,
+      question: "Which storage providers does Buckets work with?",
+      answer: (
+        <span>
+          Amazon S3, plus presets for {joinNames(COMPATIBLE_PROVIDERS.map((p) => p.name))}. Any other service
+          that speaks the S3 API connects as a custom endpoint. See{" "}
+          <a href="/s3-compatible" className="underline hover:text-foreground">
+            what each provider supports
+          </a>
+          .
+        </span>
+      ),
     },
     {
-      question: "Is Buckets suitable for beginners using Amazon S3?",
+      question: "Do all features work with every S3-compatible provider?",
+      answer: <span>No, and Buckets tells you which. Everyday work uses only standard S3 calls: browsing, transfers, previews, edit in place, Finder and Explorer drives and AI agent access. {EVERYWHERE_NOTE} Bucket settings follow what each provider documents; Buckets hides one the provider lacks instead of letting it fail, and marks undocumented ones Untested. Time Travel needs versioning, and Drop Zones need browser form uploads, which Cloudflare R2 and Backblaze B2 do not accept. Tools built on AWS services, such as IAM Identity Center sign-in, Cost Explorer, CloudFront, Lambda and Athena, need an AWS connection.</span>,
+    },
+    {
+      question: "Is Buckets suitable for beginners using S3?",
       answer: (
         <span>
           Yes. Everyday tasks work like a familiar file manager, and advanced
           tools such as policy templates and code generation are there when
-          you need them. Your AWS permissions decide which actions are
-          available.
+          you need them. The permissions on your credentials decide which
+          actions are available.
         </span>
       ),
     },

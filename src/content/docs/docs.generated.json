@@ -157,6 +157,21 @@
               "content": "Licenses can be purchased through the Buckets website. Payment is processed securely via Dodo Payments. After a successful purchase, your license key is delivered to your email address. You can then activate the license in the app using the steps above.",
               "steps": [],
               "tips": []
+            },
+            {
+              "heading": "When a Plan Ends",
+              "anchor": "when-a-plan-ends",
+              "content": "If a monthly or yearly plan isn't renewed, Buckets keeps working for 7 days after the paid period ends. After that it shows a screen that says which plan ended and on which day, with Renew for the same plan. You aren't logged out, and your saved AWS profiles and settings stay on this machine. Renew from that screen and Buckets unlocks by itself a few seconds after the payment goes through; your license key stays the same.",
+              "steps": [],
+              "tips": [
+                "If the renewal payment failed, the screen offers Update payment method instead; Buckets unlocks once the payment goes through.",
+                "Team members whose team plan ended are asked to contact the team owner; a seat the owner removed or paused says so.",
+                "Already renewed on the website? Choose \"I already renewed — check again\", or just reopen Buckets: it checks for a renewal at every launch.",
+                "Entering the email and key of a plan that ended shows the same screen, not an error.",
+                "If your team owner issues a new key for your seat, Buckets asks for the new key from your email instead of signing you out.",
+                "If the plan is active again but this machine can't unlock by itself (for example, the device limit is reached), the screen says why and offers Enter license key.",
+                "A trial started with your email works the same way: after you buy, Buckets confirms the purchase and asks for the key from your purchase email."
+              ]
             }
           ],
           "relatedPages": [
@@ -244,7 +259,7 @@
               "steps": [],
               "tips": [
                 "Buckets never shows or stores card details — payments are handled by the portal.",
-                "If a payment fails, the subscription is in its grace period, or a canceled subscription ends within 14 days, a banner in the app offers Update payment method, which opens the portal."
+                "If a payment fails or a renewal is overdue, a banner in the app offers Update payment method, which opens the portal. A canceled subscription that ends within 14 days, or has ended and is in its 7-day grace, gets Renew plan instead."
               ]
             },
             {
@@ -2917,12 +2932,20 @@
                 "Use prefix filters to apply rules to specific folders.",
                 "Test rules on non-production data first."
               ]
+            },
+            {
+              "heading": "On S3-Compatible Storage",
+              "anchor": "on-s3-compatible-storage",
+              "content": "On an S3-compatible connection the rule editor offers only what the provider documents: its own storage classes for transitions, and no transitions, old-version rules, tag filters or keep-newer-versions count where the provider lacks them. One line above the form names what was left out. Parts already present in a saved rule stay visible when you edit it. AWS connections always show the whole editor.",
+              "steps": [],
+              "tips": []
             }
           ],
           "relatedPages": [
             "bucket-versioning",
             "storage-class",
-            "intelligent-tiering"
+            "intelligent-tiering",
+            "s3-compatible-connections"
           ],
           "commands": [
             {
@@ -5330,6 +5353,30 @@
               "tips": []
             },
             {
+              "heading": "Features That Follow the Provider",
+              "anchor": "features-that-follow-the-provider",
+              "content": "Whole features are checked the same way, not only bucket settings. Time Travel rebuilds an earlier state from object versions, so on a provider that documents no versioning (Cloudflare R2, Tigris, Garage, Supabase Storage) it opens with an explanation and does not scan the bucket. Drop Zones upload through a signed browser form, which Cloudflare R2 and Backblaze B2 document as unsupported, so Drop Zones open with an explanation there; on providers that say nothing about it they stay available. The bulk storage-class tool offers only the classes a provider documents (on Cloudflare R2, Standard-IA). The lifecycle rule editor offers only the rule parts a provider can take: no storage-class transitions on Garage or SeaweedFS, no old-version rules where there is no versioning, no tag filters where there is no object tagging or on DigitalOcean Spaces, and no keep-newer-versions count on Hetzner; one line in the editor names what was left out. A part that is already in a saved rule stays visible when you edit that rule. These screens wait until the provider has been identified before they open. AWS connections are never restricted.",
+              "steps": [],
+              "tips": []
+            },
+            {
+              "heading": "Moving Data Between Providers",
+              "anchor": "moving-data-between-providers",
+              "content": "Transfer Center copies, moves and migrates between any two saved profiles, including AWS to an S3-compatible provider, the reverse, and two different providers. Between different services Buckets always streams the data through this computer and verifies every object; a server-side copy is refused there, because the destination service cannot read the source and a bucket of the same name on it is a different bucket. You can keep the same bucket name, prefix and object keys on the destination. S3 Batch Operations (the managed strategy) needs AWS on both sides. The review warns that bucket settings, storage classes, encryption and checksums can differ between providers. Speed and cost follow your own connection and the source provider's download charges, which Buckets cannot estimate for third-party providers.",
+              "steps": [],
+              "tips": [
+                "A Move deletes a source object only after its copy on the other provider has been verified.",
+                "Migrating a bucket to another provider attempts each selected bucket setting and reports the ones the destination rejects as warnings."
+              ]
+            },
+            {
+              "heading": "Two Accounts on One Provider",
+              "anchor": "two-accounts-on-one-provider",
+              "content": "Some S3-compatible services give each account or key its own bucket under the same name (Storj projects, Garage local aliases, Ceph tenants). When two saved profiles use the same endpoint, Buckets does not assume they share a bucket: it reads the source object's name with the destination profile and compares what comes back. If the destination sees the very same object, the bucket is shared and a transfer onto the same bucket and path is refused. If it sees a different object or no such object (or, when migrating a bucket, no bucket of that name), the two are treated as separate buckets, the data is streamed, and you may keep the same bucket name and path. If access is denied the check proves nothing and the transfer onto the same path is refused; choose a different destination bucket or prefix. As a second check, each object is examined again after it is copied and before anything is deleted: if source and destination turn out to be one object, that object fails and nothing is deleted.",
+              "steps": [],
+              "tips": []
+            },
+            {
               "heading": "Checksum Compatibility",
               "anchor": "checksum-compatibility",
               "content": "Newer AWS SDKs add CRC32 flexible checksums to every upload by default, which providers such as Backblaze B2, Storj, and Supabase reject. Every compatible client in Buckets (browsing, the upload worker, saved-account transfers, and the connection test) uses requestChecksumCalculation and responseChecksumValidation set to WHEN_REQUIRED, and replaces the CRC32 header the SDK still adds to checksum-required operations such as DeleteObjects and bucket CORS or lifecycle writes with Content-MD5. A checksum algorithm you choose explicitly is never rewritten. Uploads set Content-Type from the file extension.",
@@ -5339,7 +5386,7 @@
             {
               "heading": "Compatibility Suite",
               "anchor": "compatibility-suite",
-              "content": "Maintainers run scripts/compat-suite.mjs against MinIO, Garage, and SeaweedFS containers from test/compat/docker-compose.yml, nightly in the s3-compat workflow. The suite builds clients with the same configuration as the app and exercises bucket create, put, get, head, list, copy, delete, batch delete, multipart upload, presigned GET, tagging, and versioning when the capability matrix marks it supported, then cleans up.",
+              "content": "Maintainers run scripts/compat-suite.mjs against MinIO, Garage, and SeaweedFS containers from test/compat/docker-compose.yml, nightly in the s3-compat workflow. The suite builds clients with the same configuration as the app and exercises bucket create, put, get, head, list, copy, delete, batch delete, multipart upload, presigned GET, tagging, and versioning when the capability matrix marks it supported, then cleans up. With --transfer source:destination the suite also runs the app's own transfer service between two servers: it reviews, copies over a stale object of the same name, copies a whole prefix and compares SHA-256, and moves an object. A separate job that is allowed to fail runs those transfers and two servers on trial, RustFS and Ceph, from test/compat/docker-compose.experimental.yml; a server counts as tested only after it has passed there and moved into the main job.",
               "steps": [],
               "tips": []
             },
@@ -5948,6 +5995,13 @@
                 "The transfer path is chosen automatically — direct inside AWS when possible, otherwise a secure local relay — or you can pick S3 Batch Operations for very large jobs.",
                 "Move deletes a source object only after its copy is verified."
               ]
+            },
+            {
+              "heading": "Between Different Providers",
+              "anchor": "between-different-providers",
+              "content": "Source and destination can be on different storage providers, for example AWS to Cloudflare R2 or MinIO to Garage. Buckets then always uses the secure local relay and verifies each object, and it refuses the direct and S3 Batch Operations strategies, which only work inside one service. The same bucket name, prefix and keys can be kept on the destination. For two profiles on one S3-compatible provider, Buckets first checks whether they really share the bucket. See S3-Compatible Connections for the details.",
+              "steps": [],
+              "tips": []
             },
             {
               "heading": "Transfer Center",
@@ -7807,16 +7861,16 @@
           "title": "Measured Benchmarks",
           "sections": [
             {
-              "heading": "Release 2.7.4 Results",
-              "anchor": "release-2-7-4-results",
-              "content": "Measured 8/27/2026, 11:28:22 AM UTC on Apple M2 Max (Darwin 24.1.0, arm64, 32 GiB RAM). Startup reached the mounted production application shell in 978.3 ms median and 1045.9 ms p95 across 10 isolated launches. A 50,000-object deterministic bucket displayed its first 100 rows in 196 ms; its prefetched next page displayed in 134.2 ms. Renderer heap after page two was 132.6 MiB.",
+              "heading": "Release 2.9.9 Results",
+              "anchor": "release-2-9-9-results",
+              "content": "Measured 11/29/2026, 6:04:11 AM UTC on Apple M2 Max (Darwin 24.1.0, arm64, 32 GiB RAM). Startup reached the mounted production application shell in 1089.3 ms median and 1396.6 ms p95 across 10 isolated launches. A 50,000-object deterministic bucket displayed its first 100 rows in 1094.4 ms; its prefetched next page displayed in 150 ms. Renderer heap after page two was 159.3 MiB.",
               "steps": [],
               "tips": []
             },
             {
               "heading": "Transfer Pipeline",
               "anchor": "transfer-pipeline",
-              "content": "A byte-verified 128 MiB local streamed copy measured 1513.6 MiB/s median and 1708.7 MiB/s p95 across 5 runs. This is the local Node stream pipeline ceiling, not an S3 throughput promise. Real transfers depend on network capacity, AWS region, object size, concurrency, encryption, checksum work, and service throttling.",
+              "content": "A byte-verified 128 MiB local streamed copy measured 419 MiB/s median and 422.4 MiB/s p95 across 5 runs. This is the local Node stream pipeline ceiling, not an S3 throughput promise. Real transfers depend on network capacity, AWS region, object size, concurrency, encryption, checksum work, and service throttling.",
               "steps": [],
               "tips": []
             },

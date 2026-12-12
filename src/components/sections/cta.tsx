@@ -23,7 +23,7 @@ export default function CtaSection() {
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
             Try every feature free for 14 days. No credit card, no setup beyond
-            the AWS profiles you already have.
+            the AWS profiles or S3-compatible keys you already have.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link

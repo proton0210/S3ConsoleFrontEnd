@@ -126,9 +126,9 @@ export default function Features() {
           className="md:col-span-4"
           layout="split"
           icon={<KeyRound className="h-3.5 w-3.5" />}
-          eyebrow="Multi-account"
-          title="Every AWS account, one click away"
-          body="Sign in with IAM Identity Center (AWS SSO), your CLI profiles or access keys. Keep each account in its own tab, switch in a click, and search across saved accounts in one reviewed scan."
+          eyebrow="Accounts and providers"
+          title="Every account, every provider"
+          body="Sign in to AWS with IAM Identity Center, your CLI profiles or access keys, and connect Cloudflare R2, Backblaze B2, MinIO or any S3-compatible storage from a preset. Keep each AWS account in its own tab, switch in a click, and search across saved accounts in one reviewed scan."
         >
           <Bleed className="mx-auto h-[330px] w-full max-w-[240px] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
             <ProductShot name="profiles" sizes="240px" />

@@ -17,6 +17,10 @@ const publicRoutes = [
   "/suite",
   "/aws-s3-client",
   "/aws-s3-gui",
+  "/s3-compatible",
+  // The user guide is public: it is in the header, the footer and the sitemap.
+  "/docs",
+  "/docs/(.*)",
   "/og",
   "/api/legal/current-versions",
   "/blog",

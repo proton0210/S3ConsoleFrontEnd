@@ -247,7 +247,7 @@ export default function WhatsNew() {
           icon={<Bot className="h-3.5 w-3.5" />}
           eyebrow="AI agent access (MCP)"
           title="Let AI agents work in S3, with you approving"
-          body="A local MCP server for Claude Code, Claude Desktop, Cursor and other MCP clients. Agents never receive AWS credentials, only use the profiles you choose, read-only or read-write, and every write or delete waits for your approval in the app."
+          body="A local MCP server for Claude Code, Claude Desktop, Cursor and other MCP clients. Agents never receive your credentials, only use the profiles you choose, read-only or read-write, and every write or delete waits for your approval in the app."
           note="Off by default, with optional bucket allowlists and a local log of every call. Agents can upload text objects up to 1 MiB; there is no Athena or S3 Tables tool."
         >
           <Fill name="mcp-approval" natural sizes="(max-width: 768px) 86vw, 360px" className="max-w-[360px]" />

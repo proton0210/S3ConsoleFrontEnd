@@ -19,8 +19,10 @@
     "build:info": "node scripts/write-build-info.mjs",
     "test:build-info": "node --test scripts/test-build-info.mjs",
     "test:invoices": "node --test scripts/test-invoice-access.cjs",
+    "test:providers": "node --test scripts/test-providers.mjs",
+    "sync:providers": "node scripts/sync-providers.mjs",
     "security:dependencies": "npm audit --audit-level=high",
-    "verify:prebuild": "npm run security:dependencies && npm run test:security && npm run test:invoices && npm run test:build-info && npm run test:checkout && npm run test:billing-operations && npm run validate-env && npm run check:payment-identity && npm run check:trust-center && npm run typecheck",
+    "verify:prebuild": "npm run security:dependencies && npm run test:security && npm run test:invoices && npm run test:providers && npm run test:build-info && npm run test:checkout && npm run test:billing-operations && npm run validate-env && npm run check:payment-identity && npm run check:trust-center && npm run typecheck",
     "verify:deploy": "npm run verify:prebuild && npm run build && npm run check:client-secrets"
   },
   "dependencies": {

@@ -7,6 +7,7 @@ import Footer from "@/components/sections/footer";
 import Header from "@/components/sections/header";
 import Hero, { HeroShowcase } from "@/components/sections/hero";
 import Pricing from "@/components/sections/pricing";
+import Providers from "@/components/sections/providers";
 import Security from "@/components/sections/security";
 import Tour from "@/components/sections/tour";
 import WhatsNew from "@/components/sections/whats-new";
@@ -21,7 +22,8 @@ import { Metadata } from "next";
 export const metadata: Metadata = constructMetadata({
   // Keep the Serverless Creed product identity first and use the AWS mark only
   // in the factual relational phrase permitted by the AWS trademark guidance.
-  title: `${siteConfig.name} — Desktop Client for Amazon S3`,
+  // Provider names go in the description and on /s3-compatible, not here.
+  title: `${siteConfig.name} — Desktop Client for Amazon S3 and S3-Compatible Storage`,
   description: siteConfig.description,
   canonical: "/",
   image: absoluteUrl("/social/og-home.png"),
@@ -50,6 +52,7 @@ export default function Home() {
         <Header />
         <Hero />
         <HeroShowcase />
+        <Providers />
         <FilmSection />
         <Tour />
         <WhatsNew />

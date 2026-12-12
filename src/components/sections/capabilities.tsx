@@ -13,9 +13,13 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { FEATURED_NAMES, MORE_COUNT } from "@/lib/providers";
+
 interface CapabilityGroup {
   name: string;
   outcome: string;
+  /** Where the group applies, when that is not every connection. */
+  scope?: string;
   icon: ReactNode;
   items: string[];
 }
@@ -40,6 +44,7 @@ const groups: CapabilityGroup[] = [
     outcome: "Sign in the way your team already does and switch in a click.",
     icon: <KeyRound className="h-5 w-5" />,
     items: [
+      `Presets for ${FEATURED_NAMES.join(", ")} and ${MORE_COUNT} more`,
       "AWS SSO / IAM Identity Center",
       "In-app CLI login (aws login)",
       "Access keys and STS session tokens",
@@ -62,6 +67,7 @@ const groups: CapabilityGroup[] = [
   {
     name: "Access, under control",
     outcome: "See and change who can reach your data with confidence.",
+    scope: "Each setting appears where your provider supports it.",
     icon: <ShieldCheck className="h-5 w-5" />,
     items: [
       "Bucket policy editor, visual and JSON",
@@ -74,6 +80,7 @@ const groups: CapabilityGroup[] = [
   {
     name: "Delivery and cost",
     outcome: "Ship content and keep an eye on what storage costs you.",
+    scope: "AWS connections.",
     icon: <Cloud className="h-5 w-5" />,
     items: [
       "CloudFront distribution management",
@@ -99,7 +106,7 @@ export default function Capabilities() {
       id="capabilities"
       title="Everything included"
       subtitle="One app for the whole S3 workflow"
-      description="Beyond the everyday essentials, Buckets covers access control, delivery and cost, so you can run S3 end to end without switching tools."
+      description="Beyond the everyday essentials, Buckets covers access control, delivery and cost, so you can run S3 end to end without switching tools, on AWS or S3-compatible storage."
     >
       {/* Phones: a swipeable row instead of six tall stacked cards. */}
       <p className="-mt-2 mb-3 text-center text-xs text-muted-foreground sm:hidden" aria-hidden>
@@ -126,6 +133,7 @@ export default function Capabilities() {
             <p className="mt-3 text-sm text-muted-foreground">
               {group.outcome}
             </p>
+            {group.scope && <p className="mt-1.5 text-xs text-muted-foreground/80">{group.scope}</p>}
             <ul className="mt-6 space-y-2.5 border-t border-border pt-5">
               {group.items.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm">

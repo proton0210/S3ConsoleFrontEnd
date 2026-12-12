@@ -69,12 +69,14 @@ type Pain = {
 // Written for developers: the pains are ones you hit at a terminal, the words
 // are the ones the AWS CLI and SDKs use, and each slide names the command it
 // replaces. Order matters, because many visitors see only the first one or two.
+// Pain lines stay provider-neutral where the feature is: agent access works on
+// S3-compatible connections too, so that slide does not say "AWS credentials".
 export const PAINS: Pain[] = [
   {
     id: "agents",
     headline: ["Give your agent S3,", "not your keys."],
     accent: "your keys.",
-    pain: "Your coding agent wants AWS credentials.",
+    pain: "Your coding agent wants your access keys.",
     fix: "A local MCP server for Claude Code and Cursor. Writes wait for you.",
     // Not the secret-key variable name: scripts/check-bundle-for-secrets.js blocks any
     // client chunk that contains it, and that check must stay strict.
@@ -261,7 +263,8 @@ export function PainCopy({ rotation }: { rotation: PainRotation }) {
               {plain !== second && <span className="text-gradient-brand">{p.accent}</span>}
             </span>
           </h1>
-          <div className="mx-auto mt-5 w-fit max-w-xl lg:mx-0 lg:w-auto">
+          {/* max-w-full below sm: w-fit alone sized this to its longest line and pushed it off phones. */}
+          <div className="mx-auto mt-5 w-fit max-w-full sm:max-w-xl lg:mx-0 lg:w-auto">
             <p className={cn(row, "min-h-[3.5rem] text-[17px] font-semibold leading-7 text-foreground sm:text-xl")}>
               <span className={cn(dot, "bg-destructive/15 text-destructive")}>
                 <X className="h-3 w-3" strokeWidth={3} />

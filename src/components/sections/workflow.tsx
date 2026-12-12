@@ -11,13 +11,13 @@ const STEPS = [
   },
   {
     n: "02",
-    title: "Connect your accounts",
-    body: "Pick an existing AWS CLI profile or sign in with IAM Identity Center. Add as many profiles as you work with.",
+    title: "Connect your storage",
+    body: "Pick an AWS CLI profile, sign in with IAM Identity Center, or choose a preset for R2, B2, MinIO or another S3-compatible service.",
   },
   {
     n: "03",
     title: "Get to work",
-    body: "Browse, transfer, share and secure your buckets. What you can do follows your own AWS permissions.",
+    body: "Browse, transfer, share and secure your buckets. What you can do follows the permissions of the keys you connect.",
   },
 ];
 

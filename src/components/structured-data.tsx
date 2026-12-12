@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { siteConfig } from "@/lib/config";
+import { COMPATIBLE_PROVIDERS } from "@/lib/providers";
 import { isValidElement } from "react";
 
 interface StructuredDataProps {
@@ -100,7 +101,7 @@ export function StructuredData({ type = "website", data }: StructuredDataProps) 
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: siteConfig.name,
-    alternateName: ["S3 Console", "Client for Amazon S3", "S3 Desktop App"],
+    alternateName: ["S3 Console", "Client for Amazon S3", "S3 Desktop App", "S3-Compatible Storage Client"],
     description: siteConfig.description,
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Cloud Storage Management",
@@ -108,6 +109,8 @@ export function StructuredData({ type = "website", data }: StructuredDataProps) 
     offers,
     featureList: [
       "Amazon S3 bucket management with a cross-platform desktop GUI",
+      `S3-compatible storage presets: ${COMPATIBLE_PROVIDERS.map((p) => p.name).join(", ")}, plus custom endpoints`,
+      "Per-provider S3 feature support shown before you connect",
       "Code generation for S3 operations in TypeScript, JavaScript, Python and AWS CLI",
       "Secure presigned URL generation with custom expiration",
       "Multi-profile AWS account support with SSO",

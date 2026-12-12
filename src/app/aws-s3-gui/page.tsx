@@ -13,6 +13,7 @@ import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
+import { HOSTED_PROVIDERS, SELF_HOSTED_PROVIDERS, joinNames } from "@/lib/providers";
 import {
   FaApple,
   FaWindows,
@@ -45,6 +46,10 @@ const FAQS = [
   {
     q: "Is Buckets by ServerlessCreed free?",
     a: `Buckets by ServerlessCreed offers a 14-day free trial with full feature access on every platform. After the trial, choose Monthly ($5), Yearly ($49), Lifetime ($99 one-time) or Team ($${TEAM_SEAT_PRICE_USD} per seat per year).`,
+  },
+  {
+    q: "Does Buckets also work with S3-compatible storage such as Cloudflare R2 or MinIO?",
+    a: `Yes. Besides Amazon S3, Buckets has presets for ${joinNames(HOSTED_PROVIDERS.map((p) => p.name))}, and for self-hosted ${joinNames(SELF_HOSTED_PROVIDERS.map((p) => p.name))}, plus any custom S3-compatible endpoint. Each preset shows which S3 features that provider supports; tools built on AWS services, such as IAM Identity Center sign-in and CloudFront, need an AWS connection.`,
   },
 ];
 

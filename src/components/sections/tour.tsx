@@ -92,7 +92,7 @@ const STOPS: Stop[] = [
     label: "AI agents",
     icon: Bot,
     title: "AI agents, on your terms",
-    body: "A local MCP server for Claude Code, Cursor and other MCP clients, off by default. Agents never receive AWS credentials, and every write or delete waits for your approval.",
+    body: "A local MCP server for Claude Code, Cursor and other MCP clients, off by default. Agents never receive your credentials, and every write or delete waits for your approval.",
     shot: "mcp",
     focusX: "44%",
     upcoming: true,

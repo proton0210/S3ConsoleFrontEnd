@@ -50,6 +50,7 @@ const NAV = [
     links: [
       { label: "AWS S3 Client", href: "/aws-s3-client" },
       { label: "AWS S3 GUI", href: "/aws-s3-gui" },
+      { label: "S3-Compatible Storage", href: "/s3-compatible" },
     ],
   },
   {
@@ -82,7 +83,7 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
               The desktop app for engineers who live in S3. Every bucket, every
-              AWS account, one app.
+              account, every S3-compatible provider, one app.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {SOCIALS.map(({ label, href, Icon }) => (

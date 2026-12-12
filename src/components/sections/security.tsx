@@ -13,18 +13,18 @@ const POINTS = [
   },
   {
     icon: ShieldCheck,
-    title: "Straight to AWS",
-    body: "Every S3 request goes directly from your computer to AWS. Your files never pass through us.",
+    title: "Straight to your storage",
+    body: "Every S3 request goes directly from your computer to AWS or the S3-compatible endpoint you connect. Your files never pass through us.",
   },
   {
     icon: KeyRound,
     title: "Short-lived credentials",
-    body: "Use AWS SSO and IAM Identity Center sessions instead of long-lived access keys.",
+    body: "On AWS, use IAM Identity Center (SSO) sessions instead of long-lived access keys.",
   },
   {
     icon: UserCheck,
     title: "Your permissions, respected",
-    body: "Buckets can only do what your IAM identity is allowed to do. Nothing more.",
+    body: "Buckets can only do what your keys or IAM identity are allowed to do. Nothing more.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function Security() {
               Security
             </p>
             <h2 className="mt-6 text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
-              Your data stays between you and AWS
+              Your data stays between you and your storage
             </h2>
             <p className="mt-5 text-lg leading-8 text-muted-foreground">
               Buckets was designed local-first, so adopting it doesn&apos;t mean

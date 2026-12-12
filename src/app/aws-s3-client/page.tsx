@@ -19,6 +19,7 @@ import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
+import { HOSTED_PROVIDERS, SELF_HOSTED_PROVIDERS, joinNames } from "@/lib/providers";
 import {
   FaApple,
   FaWindows,
@@ -56,6 +57,10 @@ const FAQS = [
   {
     q: "Can I generate presigned S3 URLs with Buckets by ServerlessCreed?",
     a: "Yes. Buckets by ServerlessCreed has a built-in presigned URL generator — pick the object, set the expiration, and copy the download URL. Temporary AWS credentials can expire before the selected link lifetime. The generated URLs are standard AWS-signed URLs you can share with anyone, including users without AWS accounts.",
+  },
+  {
+    q: "Does Buckets also work with S3-compatible storage such as Cloudflare R2 or MinIO?",
+    a: `Yes. Besides Amazon S3, Buckets has presets for ${joinNames(HOSTED_PROVIDERS.map((p) => p.name))}, and for self-hosted ${joinNames(SELF_HOSTED_PROVIDERS.map((p) => p.name))}, plus any custom S3-compatible endpoint. Each preset shows which S3 features that provider supports; tools built on AWS services, such as IAM Identity Center sign-in and CloudFront, need an AWS connection.`,
   },
 ];
 
@@ -235,6 +240,7 @@ export default function AwsS3ClientPage() {
               "Code generation for S3 operations (TypeScript, JavaScript, Python, AWS CLI)",
               "S3 storage cost estimator",
               "Local-only credentials, direct to AWS",
+              "Presets for Cloudflare R2, Backblaze B2, MinIO and other S3-compatible storage",
               "14-day free trial, no credit card",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm text-foreground">

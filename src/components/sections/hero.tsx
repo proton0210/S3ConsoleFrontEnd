@@ -24,6 +24,7 @@ import { ProductShot } from "@/components/product-shot";
 import { PAINS, PainCopy, PainStage, usePainRotation } from "@/components/sections/hero-pains";
 import { buttonVariants } from "@/components/ui/button";
 import { EASE_OUT, SPRING, useCalm } from "@/lib/motion";
+import { FEATURED_NAMES, MORE_COUNT } from "@/lib/providers";
 import { cn } from "@/lib/utils";
 
 import { siteConfig } from "@/lib/config";
@@ -70,7 +71,7 @@ function HeroCTA({ slide }: { slide: string }) {
   const yearly = priceOf("yearly");
   const lifetime = priceOf("lifetime");
   const facts = [
-    { icon: Lock, text: "Uses your AWS CLI profiles and SSO" },
+    { icon: Lock, text: "Your AWS profiles or any S3 endpoint" },
     ...(yearly && lifetime ? [{ icon: Zap, text: `${yearly} a year or ${lifetime} once` }] : []),
     { icon: Check, text: "14-day full trial, no card" },
   ];
@@ -104,7 +105,29 @@ function HeroCTA({ slide }: { slide: string }) {
           </li>
         ))}
       </ul>
+      <WorksWith />
     </div>
+  );
+}
+
+/**
+ * Not only AWS: the providers a visitor should recognise, in one line. It says
+ * "presets for", not "works with": a preset is what exists for every provider
+ * listed, while only three self-hosted servers are tested.
+ */
+function WorksWith() {
+  return (
+    <p className="-mt-2 max-w-xl text-center text-sm leading-6 text-muted-foreground lg:text-left">
+      <span className="font-medium text-foreground">Amazon S3</span>, plus presets for{" "}
+      <span className="font-medium text-foreground">{FEATURED_NAMES.join(", ")}</span> and{" "}
+      <Link
+        href="/#providers"
+        onClick={() => sendGAEvent("event", "hero_providers_clicked", {})}
+        className="font-medium text-foreground underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary"
+      >
+        {MORE_COUNT} more
+      </Link>
+    </p>
   );
 }
 
@@ -353,8 +376,8 @@ function HeroStage() {
 }
 
 const PROOF = [
-  { icon: Lock, title: "Local-first", body: "Your AWS credentials stay on your machine." },
-  { icon: Zap, title: "Direct to AWS", body: "Traffic goes straight from your computer to AWS." },
+  { icon: Lock, title: "Local-first", body: "Your keys and credentials stay on your machine." },
+  { icon: Zap, title: "Direct to your storage", body: "Traffic goes straight from your computer to AWS or your S3 endpoint." },
   { icon: MonitorSmartphone, title: "On every desktop", body: "One license covers macOS, Windows and Linux." },
   { icon: Sparkles, title: "Everything included", body: "Every feature on every plan. No add-ons." },
 ];
