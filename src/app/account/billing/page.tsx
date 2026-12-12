@@ -143,6 +143,10 @@ function formatDate(value?: number | string | null): string {
   return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 }
 
+function isLifetimeTier(tier?: Tier): boolean {
+  return tier === "lifetime";
+}
+
 function toMs(value?: number | string | null): number | null {
   if (!value) return null;
   const ms = new Date(value).getTime();
@@ -495,6 +499,22 @@ export default function BillingDashboardPage() {
   const isRecurringSolo = tier === "monthly" || tier === "yearly";
   const isCanceled = userData.subscriptionStatus === "canceled";
   const isPastDue = userData.subscriptionStatus === "past_due";
+  // A canceled plan whose paid period is over: "ended" while the 7-day
+  // grace still runs, "expired" once access has stopped. Before, the page
+  // said "You keep access until <a past date>".
+  const nowMs = Date.now();
+  const periodEndMs = toMs(userData.validUntil);
+  const graceEndMs = toMs(userData.gracePeriodUntil);
+  const hasEnded = isCanceled && !isLifetimeTier(userData.tier) && periodEndMs !== null && periodEndMs <= nowMs;
+  const hasExpired = hasEnded && (graceEndMs === null || graceEndMs <= nowMs);
+  // A team member can't renew the owner's team plan; they get "Choose a plan".
+  const renewTier: Tier | null =
+    userData.tier === "monthly" || userData.tier === "yearly" || (userData.tier === "team" && !isTeamMember)
+      ? userData.tier
+      : null;
+  const renewHref = renewTier
+    ? `/buy?tier=${renewTier}&email=${encodeURIComponent(userData.email)}`
+    : "/pricing";
 
   const periodEnd = live?.nextBillingDate ?? userData.validUntil ?? null;
   const periodEndLabel = formatDate(periodEnd);
@@ -521,7 +541,7 @@ export default function BillingDashboardPage() {
       : isPastDue
         ? <StatusBadge tone="hero-warning" icon={AlertTriangle}>Payment due</StatusBadge>
         : isCanceled
-          ? <StatusBadge tone="hero-neutral" icon={XCircle}>Canceled</StatusBadge>
+          ? <StatusBadge tone={hasExpired ? "hero-warning" : "hero-neutral"} icon={XCircle}>{hasExpired ? "Expired" : hasEnded ? "Ended" : "Canceled"}</StatusBadge>
           : cancelScheduled
             ? <StatusBadge tone="hero-neutral" icon={CalendarClock}>Ends {periodEndLabel}</StatusBadge>
             : userData.subscriptionStatus === "active"
@@ -610,10 +630,30 @@ export default function BillingDashboardPage() {
             </Notice>
           )}
           {isCanceled && !isLifetime && (
-            <Notice key="canceled" tone="neutral" icon={XCircle} title="Subscription canceled"
-              action={<Link href="/pricing" className={buttonVariants({ size: "sm" })}>Choose a plan</Link>}
+            <Notice
+              key="canceled"
+              tone={hasExpired ? "warning" : "neutral"}
+              icon={XCircle}
+              title={hasExpired
+                ? `Your ${tierInfo.name} plan expired${periodEndMs ? ` on ${formatDate(periodEndMs)}` : ""}`
+                : hasEnded
+                  ? `Your ${tierInfo.name} plan has ended`
+                  : "Subscription canceled"}
+              action={
+                <Link href={hasEnded && renewTier ? renewHref : "/pricing"} className={buttonVariants({ size: "sm" })}>
+                  {hasEnded && renewTier ? `Renew ${TIER_LABELS[renewTier].name}` : "Choose a plan"}
+                </Link>
+              }
             >
-              {userData.validUntil ? <>You keep access until {formatDate(userData.validUntil)}.</> : <>Access has ended.</>} Your license key stays the same if you subscribe again.
+              {hasEnded && isTeamMember
+                ? <>Ask {userData.teamOwner} to renew the team plan{hasExpired ? "" : <> — Buckets keeps working until {formatDate(graceEndMs)}</>}. You can also pick a plan of your own.</>
+                : hasExpired
+                ? <>The app now asks you to renew. Renew any time — your license key stays the same.</>
+                : hasEnded
+                  ? <>Buckets keeps working until {formatDate(graceEndMs)}. Renew to keep going — your license key stays the same.</>
+                  : userData.validUntil
+                    ? <>You keep access until {formatDate(userData.validUntil)}. Your license key stays the same if you subscribe again.</>
+                    : <>Access has ended. Your license key stays the same if you subscribe again.</>}
             </Notice>
           )}
           {scheduled && scheduled.tier !== tier && !cancelScheduled && (
@@ -669,7 +709,7 @@ export default function BillingDashboardPage() {
             <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               <Fact
                 onDark
-                label={isLifetime ? "Renewal" : isCanceled || cancelScheduled ? "Access until" : isPastDue ? "Payment due" : isTeamMember ? "Team renews" : "Renews on"}
+                label={isLifetime ? "Renewal" : hasEnded ? "Ended on" : isCanceled || cancelScheduled ? "Access until" : isPastDue ? "Payment due" : isTeamMember ? "Team renews" : "Renews on"}
                 hint={isLifetime ? null : relativeDays(toMs(periodEnd))}
               >
                 {isLifetime ? "Never — yours for good" : periodEndLabel}
