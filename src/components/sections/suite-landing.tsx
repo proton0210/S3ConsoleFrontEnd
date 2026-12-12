@@ -1,12 +1,13 @@
 "use client";
 
 import { buttonVariants } from "@/components/ui/button";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+  GlassAccordion,
+  GlassAccordionContent,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+} from "@/components/liquid-glass/glass-accordion";
 import { cn } from "@/lib/utils";
 import {
   LIFETIME_PRICE_USD,
@@ -85,12 +86,12 @@ function BuyButton({ state, where, className }: { state: SuiteState; where: stri
   const cta = primaryCta(state);
   if (!cta) return null;
   return (
-    <Link
+    <Link data-glass-host=""
       href={cta.href}
       {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(buttonVariants({ size: "lg" }), PRIMARY_BUTTON, className)}
       onClick={() => track("cta_clicked", { cta: "suite_buy", location: where, state })}
-    >
+    ><GlassLayer material="tinted" />
       {cta.label}
       {cta.external ? (
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -111,13 +112,13 @@ function DownloadButtons({ where, className }: { where: string; className?: stri
   return (
     <div className={cn("flex flex-col items-stretch gap-3 sm:flex-row sm:items-center", className)}>
       {OWNED_APPS.map((app, index) => (
-        <Link
+        <Link data-glass-host=""
           key={app.name}
           href={app.downloadHref}
           {...(app.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={cn(buttonVariants({ size: "lg", variant: index === 0 ? "default" : "outline" }), index === 0 ? PRIMARY_BUTTON : OUTLINE_BUTTON, "gap-2")}
           onClick={() => track("cta_clicked", { cta: `download_${app.name.toLowerCase()}`, location: where })}
-        >
+        ><GlassLayer material={(index === 0 ? "default" : "outline") === "default" ? "tinted" : "clear"} />
           <Download className="h-4 w-4" />
           Download {app.name}
         </Link>
@@ -346,10 +347,10 @@ export function SuiteLanding() {
             ) : (
               <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                 <BuyButton state={state} where="hero" className="w-full sm:w-auto" />
-                <Link
+                <Link data-glass-host=""
                   href="/pricing"
                   className={cn(buttonVariants({ variant: "outline", size: "lg" }), OUTLINE_BUTTON, "w-full sm:w-auto")}
-                >
+                ><GlassLayer material="clear" />
                   Compare with single plans
                 </Link>
               </div>
@@ -494,18 +495,14 @@ export function SuiteLanding() {
             )}
           </div>
           <div className="lg:col-span-8">
-            <Accordion type="single" collapsible className="w-full divide-y divide-border border-y border-border">
+            <GlassAccordion variant="tiles" className="w-full">
               {SUITE_FAQS.map((faq) => (
-                <AccordionItem key={faq.question} value={faq.question} className="border-0">
-                  <AccordionTrigger className="py-5 text-left text-base font-medium text-foreground hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-5 text-[15px] leading-7 text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                <GlassAccordionItem key={faq.question} value={faq.question}>
+                  <GlassAccordionTrigger>{faq.question}</GlassAccordionTrigger>
+                  <GlassAccordionContent>{faq.answer}</GlassAccordionContent>
+                </GlassAccordionItem>
               ))}
-            </Accordion>
+            </GlassAccordion>
           </div>
         </div>
       </section>

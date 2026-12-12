@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { ArrowRight, ArrowUpRight, Check, Layers } from "lucide-react";
 import { Panel } from "@/components/account/kit";
 import { buttonVariants } from "@/components/ui/button";
@@ -50,13 +51,13 @@ export function SuiteUpsell({ kind, className }: { kind: "subscription" | "lifet
               Your Tables key, devices and receipts are on the Tables website — sign in there with this same email.
             </p>
           </div>
-          <a
+          <a data-glass-host=""
             href={SUITE_PARTNER.billingUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants({ variant: "outline" }), "shrink-0 gap-1.5 rounded-full")}
             onClick={() => track("cta_clicked", { cta: "tables_billing", location: "account_billing" })}
-          >
+          ><GlassLayer material="clear" />
             Tables billing
             <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -99,12 +100,12 @@ export function SuiteUpsell({ kind, className }: { kind: "subscription" | "lifet
                   : `Both Lifetime licenses in one payment, saving $${SUITE_SAVINGS_USD}. Your current subscription is cancelled for you — no double billing.`}
           </p>
         </div>
-        <Link
+        <Link data-glass-host=""
           href={href}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={cn(buttonVariants({ variant: "outline" }), "shrink-0 gap-1.5 rounded-full")}
           onClick={() => track("cta_clicked", { cta: ownerThere ? "upgrade_there" : ownerHere ? "suite_upgrade" : covered ? "tables_pricing" : "suite", location: "account_billing" })}
-        >
+        ><GlassLayer material="clear" />
           {ownerThere ? "Add Buckets Lifetime" : ownerHere ? "Add Tables Lifetime" : covered ? "See Tables pricing" : "See the Suite"}
           {external ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
         </Link>

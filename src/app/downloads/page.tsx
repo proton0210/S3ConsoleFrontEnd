@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic';
 
 import Header from "@/components/sections/header";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import Footer from "@/components/sections/footer";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
@@ -68,7 +69,10 @@ function CopyLinkButton() {
       variant="outline"
       className="mt-4 w-full rounded-full"
       onClick={() => {
-        void navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true));
+        void navigator.clipboard?.writeText(window.location.href).then(() => {
+          setCopied(true);
+          toast.success("Link copied");
+        });
       }}
     >
       {copied ? "Link copied" : "Copy download link"}
@@ -110,6 +114,7 @@ function CopyCommand({ command }: { command: string }) {
       type="button"
       onClick={() => {
         void navigator.clipboard?.writeText(command).then(() => {
+          toast.success("Command copied");
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         });
@@ -322,6 +327,7 @@ export default function DownloadsPage() {
   const copyToClipboard = async (text: string, type: 'email' | 'key') => {
     try {
       await navigator.clipboard.writeText(text);
+      toast.success("Copied to clipboard");
       if (type === 'email') {
         setCopiedEmail(true);
         setTimeout(() => setCopiedEmail(false), 2000);

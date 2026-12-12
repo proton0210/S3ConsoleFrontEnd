@@ -23,6 +23,7 @@
 "use client";
 
 import { createCheckout } from "@/lib/checkout-client";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -461,8 +462,8 @@ export default function BillingDashboardPage() {
             icon={Receipt}
             title="No active plan yet"
             actions={<>
-              <Link href="/pricing" className={cn(buttonVariants({ size: "lg" }), "gap-2")}>See plans &amp; pricing <ArrowRight className="h-4 w-4" /></Link>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className={buttonVariants({ variant: "outline", size: "lg" })}>Already paid? Contact us</a>
+              <Link data-glass-host="" href="/pricing" className={cn(buttonVariants({ size: "lg" }), "gap-2")}><GlassLayer material="tinted" />See plans &amp; pricing <ArrowRight className="h-4 w-4" /></Link>
+              <a data-glass-host="" href={`mailto:${SUPPORT_EMAIL}`} className={buttonVariants({ variant: "outline", size: "lg" })}><GlassLayer material="clear" />Already paid? Contact us</a>
             </>}
           >
             You&apos;re signed in but haven&apos;t picked a plan. Every plan unlocks the full Buckets app on up to two machines.
@@ -640,7 +641,7 @@ export default function BillingDashboardPage() {
                   ? `Your ${tierInfo.name} plan has ended`
                   : "Subscription canceled"}
               action={
-                <Link href={hasEnded && renewTier ? renewHref : "/pricing"} className={buttonVariants({ size: "sm" })}>
+                <Link data-glass-host="" href={hasEnded && renewTier ? renewHref : "/pricing"} className={buttonVariants({ size: "sm" })}><GlassLayer material="tinted" />
                   {hasEnded && renewTier ? `Renew ${TIER_LABELS[renewTier].name}` : "Choose a plan"}
                 </Link>
               }
@@ -889,7 +890,7 @@ export default function BillingDashboardPage() {
               {portalLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Receipt className="mr-2 h-4 w-4" />}Receipts
             </Button>
           ) : (
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=Buckets%20receipt`} className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}>
+            <a data-glass-host="" href={`mailto:${SUPPORT_EMAIL}?subject=Buckets%20receipt`} className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}><GlassLayer material="clear" />
               <Receipt className="mr-2 h-4 w-4" />Request a receipt
             </a>
           )}

@@ -15,6 +15,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import {
@@ -298,6 +299,7 @@ export default function TeamPage() {
     ].join("\n");
     try {
       await navigator.clipboard.writeText(message);
+      toast.success("Copied to clipboard");
       setNotice(`Copied an activation message for ${m.email} — paste it into chat or email.`);
     } catch {
       setError("Couldn't access the clipboard — select the key and copy it manually.");

@@ -7,8 +7,7 @@ import { FaApple, FaLinux, FaWindows } from "react-icons/fa";
 
 import { ProductShot } from "@/components/product-shot";
 import { EASE_OUT, SPRING } from "@/lib/motion";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { GlassButton } from "@/components/liquid-glass";
 import { SUITE_PATH, SUITE_PRICE_USD } from "@/lib/suite-offer";
 
 export default function CtaSection() {
@@ -26,30 +25,18 @@ export default function CtaSection() {
             the AWS profiles or S3-compatible keys you already have.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href="/downloads"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "group relative h-12 w-full overflow-hidden rounded-full px-7 text-base font-semibold transition-transform hover:scale-[1.03] active:scale-[0.97] sm:w-auto",
-                "shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_12px_40px_-10px_hsl(var(--primary)/0.7)]"
-              )}
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine"
-              />
-              Download free trial
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/pricing"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 w-full rounded-full border-border bg-foreground/[0.03] px-7 text-base font-medium hover:bg-foreground/[0.08] sm:w-auto"
-              )}
-            >
-              View pricing
-            </Link>
+            <GlassButton asChild size="lg" material="tinted" className="w-full bg-primary text-base text-primary-foreground sm:w-auto">
+              <Link href="/downloads" className="group relative">
+                <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                  <span className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine" />
+                </span>
+                Download free trial
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </GlassButton>
+            <GlassButton asChild size="lg" className="w-full text-base sm:w-auto">
+              <Link href="/pricing">View pricing</Link>
+            </GlassButton>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
             Use DynamoDB too? Own both apps for good with the{" "}

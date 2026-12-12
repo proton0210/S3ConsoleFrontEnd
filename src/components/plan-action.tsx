@@ -3,6 +3,7 @@
  * New visitors keep each page's own checkout button; these cover the rest.
  */
 import Link from "next/link";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -45,11 +46,13 @@ export function PlanActionButton({
     className
   );
   return external ? (
-    <a href={href} className={classes}>
+    <a data-glass-host="" href={href} className={classes}>
+      <GlassLayer material={action.kind === "current" ? "tinted" : "clear"} />
       {action.label}
     </a>
   ) : (
-    <Link href={href} className={classes}>
+    <Link data-glass-host="" href={href} className={classes}>
+      <GlassLayer material={action.kind === "current" ? "tinted" : "clear"} />
       {action.label}
     </Link>
   );
@@ -79,10 +82,10 @@ export function CurrentPlanBanner({ plan, className }: { plan: CurrentPlan; clas
         </p>
         <p className="mt-0.5 text-sm text-muted-foreground">{BANNER_COPY[plan]}</p>
       </div>
-      <Link
+      <Link data-glass-host=""
         href={href}
         className={cn(buttonVariants({ size: "sm" }), "h-9 shrink-0 rounded-full px-4 font-semibold")}
-      >
+      ><GlassLayer material="tinted" />
         {plan === "team" ? "Manage team" : "Go to Billing"}
       </Link>
     </div>

@@ -20,9 +20,9 @@ import { FaApple, FaLinux, FaWindows } from "react-icons/fa";
 
 import { WatchFilmButton } from "@/components/film";
 import { BorderBeam } from "@/components/magicui/border-beam";
+import { GlassButton } from "@/components/liquid-glass";
 import { ProductShot } from "@/components/product-shot";
 import { PAINS, PainCopy, PainStage, usePainRotation } from "@/components/sections/hero-pains";
-import { buttonVariants } from "@/components/ui/button";
 import { EASE_OUT, SPRING, useCalm } from "@/lib/motion";
 import { FEATURED_NAMES, MORE_COUNT } from "@/lib/providers";
 import { cn } from "@/lib/utils";
@@ -78,22 +78,20 @@ function HeroCTA({ slide }: { slide: string }) {
   return (
     <div className="hero-rise mt-6 flex flex-col items-center gap-6 lg:items-start" style={{ animationDelay: "400ms" }}>
       <div className="flex w-full flex-col items-center gap-x-5 gap-y-3 sm:w-auto sm:flex-row">
-        <Link
-          href="/downloads"
-          onClick={() => sendGAEvent("event", "hero_download_clicked", { wow: slide })}
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "group relative h-12 w-full overflow-hidden rounded-full px-7 text-base font-semibold transition-transform hover:scale-[1.03] active:scale-[0.97] sm:w-auto",
-            "shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_12px_40px_-10px_hsl(var(--primary)/0.7)]"
-          )}
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 animate-shine-once bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine"
-          />
-          Download free trial
-          <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        {/* Liquid glass (WebGL2); falls back to a plain copper pill without it. */}
+        <GlassButton asChild size="lg" material="tinted" className="w-full bg-primary text-base text-primary-foreground sm:w-auto">
+          <Link
+            href="/downloads"
+            onClick={() => sendGAEvent("event", "hero_download_clicked", { wow: slide })}
+            className="group relative"
+          >
+            <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+              <span className="absolute inset-y-0 -left-1/2 w-1/2 animate-shine-once bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine" />
+            </span>
+            Download free trial
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </GlassButton>
         {/* The film is the second choice, so it reads as a link, not a button. */}
         <WatchFilmButton className="h-10 w-auto gap-2.5 border-0 bg-transparent pl-0 pr-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground" />
       </div>

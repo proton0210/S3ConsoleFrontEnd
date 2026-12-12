@@ -53,7 +53,8 @@ const config = {
           foreground: "hsl(var(--popover-foreground))",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
+          // Translucent pane (see "Liquid Glass" in globals.css).
+          DEFAULT: "hsl(var(--card) / var(--card-alpha, 1))",
           foreground: "hsl(var(--card-foreground))",
         },
       },

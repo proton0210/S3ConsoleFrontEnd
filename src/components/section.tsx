@@ -22,11 +22,13 @@ export default function Section({
     <section id={id || sectionId} className="scroll-mt-20">
       <div className={className}>
         <div className="relative container mx-auto max-w-7xl px-4 py-20 md:py-28">
+          {/* Soft light behind the section, so its glass cards have something to bend. */}
+          <div aria-hidden className="section-wash" />
           {(title || subtitle || description) && (
             <div className="mx-auto max-w-3xl space-y-4 pb-8 text-center">
               {title && (
-                <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+                <p className="inline-flex items-center gap-2 glass-control rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_1px_hsl(var(--primary)/0.7)]" aria-hidden />
                   {title}
                 </p>
               )}

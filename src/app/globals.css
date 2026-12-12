@@ -88,9 +88,26 @@
     --glow: 0.10;
     --brand-from: 18 85% 44%;
     --brand-to: 34 92% 41%;
-    --surface-bg: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 100% / 0.85));
-    --surface-shadow: 0 1px 2px rgb(20 15 10 / 0.04), 0 12px 32px -16px rgb(20 15 10 / 0.12);
     --frame-shadow: 0 40px 100px -40px rgb(20 15 10 / 0.28);
+
+    /* ---- Liquid Glass ----
+       Cards and controls are translucent panes over a soft colour wash.
+       The neon hues are light sources only: the page wash, focus glows and
+       small status accents. Copper stays the one brand colour. */
+    --neon-cyan: 188 100% 45%;
+    --neon-violet: 262 100% 66%;
+    --neon-pink: 322 100% 60%;
+    --neon-lime: 152 86% 40%;
+    --wash: 0.12;               /* strength of the page colour wash */
+    --wall: linear-gradient(125deg, #eef3fb 0%, #f3f0fa 36%, #faf1f4 66%, #fbf3ea 100%);
+    --card-alpha: 0.72;         /* bg-card is a pane, not a slab */
+    --glass-filter: blur(16px) saturate(170%);
+    --glass-edge: 240 12% 20% / 0.09;
+    --glass-rim: inset 1px 1px 0 0 hsl(0 0% 100% / 0.95), inset -1px -1px 0 0 hsl(0 0% 100% / 0.5);
+    --glass-drop: 0 1px 2px rgb(30 20 60 / 0.05), 0 14px 32px -18px rgb(40 30 90 / 0.2);
+    --surface-bg: linear-gradient(180deg, hsl(0 0% 100% / 0.8), hsl(0 0% 100% / 0.55));
+    --surface-shadow: var(--glass-rim), var(--glass-drop);
+    --control-bg: linear-gradient(180deg, hsl(0 0% 100% / 0.85), hsl(0 0% 100% / 0.6));
   }
 }
 
@@ -144,8 +161,38 @@
      dark variant and paints its own background. */
   .theme-scope {
     color-scheme: light;
+    position: relative;
+    isolation: isolate;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+  }
+
+  /* The stage the glass sits on: a rounded panel inset from the viewport,
+     with four faint light sources in its corners. One fixed layer, so it
+     costs nothing while scrolling. body::before covers pages outside
+     .theme-scope (always light). */
+  body::before,
+  .theme-scope::before {
+    content: "";
+    position: fixed;
+    inset: 10px;
+    z-index: -1;
+    border-radius: 32px;
+    box-shadow: inset 0 0 0 1px hsl(var(--glass-edge));
+    pointer-events: none;
+    background:
+      radial-gradient(46% 42% at 10% 6%, hsl(var(--neon-cyan) / var(--wash)), transparent 70%),
+      radial-gradient(42% 40% at 90% 10%, hsl(var(--neon-violet) / var(--wash)), transparent 70%),
+      radial-gradient(44% 42% at 84% 94%, hsl(var(--neon-pink) / calc(var(--wash) * 0.8)), transparent 70%),
+      radial-gradient(42% 38% at 8% 90%, hsl(var(--primary) / calc(var(--wash) * 0.9)), transparent 70%),
+      var(--wall);
+  }
+  @media (max-width: 640px) {
+    body::before,
+    .theme-scope::before {
+      inset: 0;
+      border-radius: 0;
+    }
   }
 
   [data-theme="dark"] .theme-scope {
@@ -170,9 +217,20 @@
     --glow: 0.20;
     --brand-from: 18 90% 60%;
     --brand-to: 38 92% 64%;
-    --surface-bg: linear-gradient(180deg, hsl(240 10% 96% / 0.045), hsl(240 10% 96% / 0.015));
-    --surface-shadow: inset 0 1px 0 0 hsl(240 10% 96% / 0.06);
     --frame-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.8);
+    --neon-cyan: 186 100% 55%;
+    --neon-violet: 264 100% 70%;
+    --neon-pink: 322 100% 64%;
+    --neon-lime: 150 100% 55%;
+    --wash: 0.13;
+    --wall: linear-gradient(125deg, #0a0d16 0%, #0f0c18 40%, #140c14 70%, #140e0a 100%);
+    --card-alpha: 0.6;
+    --glass-edge: 0 0% 100% / 0.1;
+    --glass-rim: inset 1px 1px 0 0 hsl(0 0% 100% / 0.16), inset -1px -1px 0 0 hsl(0 0% 100% / 0.05);
+    --glass-drop: 0 1px 1px rgb(0 0 0 / 0.4), 0 18px 40px -20px rgb(0 0 0 / 0.75);
+    --surface-bg: linear-gradient(180deg, hsl(240 10% 96% / 0.085), hsl(240 10% 96% / 0.03));
+    --surface-shadow: var(--glass-rim), var(--glass-drop);
+    --control-bg: linear-gradient(180deg, hsl(240 10% 96% / 0.12), hsl(240 10% 96% / 0.05));
   }
 
   /* Avoid a white flash on overscroll when a themed page is dark. */
@@ -210,17 +268,57 @@
   }
 
   .text-gradient-brand {
-    background-image: linear-gradient(90deg, hsl(var(--brand-from, 18 90% 60%)), hsl(var(--brand-to, 38 92% 64%)));
+    background-image: linear-gradient(92deg, hsl(var(--brand-from, 18 90% 60%)), hsl(var(--brand-to, 38 92% 64%)) 70%, hsl(var(--neon-pink) / 0.9) 135%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Card surface: crisp white in light mode, machined glass in dark. */
+  /* Card surface: a pane of glass. Translucent fill, blurred backdrop, a
+     bright rim on the top-left edge and a soft drop shadow. */
   .surface {
     background: var(--surface-bg, hsl(var(--card)));
-    border: 1px solid hsl(var(--border));
+    border: 1px solid hsl(var(--glass-edge));
     box-shadow: var(--surface-shadow, none);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+
+  /* A faint pool of light behind each section. Hues alternate so the page
+     drifts cyan, violet, copper as you scroll, never more than a tint. */
+  .section-wash {
+    position: absolute;
+    inset: 18% -6% 4% -6%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 46% at 16% 38%, hsl(var(--neon-cyan) / calc(var(--wash) * 1.5)), transparent 72%),
+      radial-gradient(40% 48% at 84% 62%, hsl(var(--neon-violet) / calc(var(--wash) * 1.4)), transparent 72%);
+  }
+  section:nth-of-type(even) .section-wash {
+    background:
+      radial-gradient(38% 46% at 84% 36%, hsl(var(--primary) / calc(var(--wash) * 1.5)), transparent 72%),
+      radial-gradient(40% 48% at 14% 66%, hsl(var(--neon-pink) / calc(var(--wash) * 1.2)), transparent 72%);
+  }
+
+  /* Glass for controls (pills, chips, secondary buttons). */
+  .glass-control {
+    background: var(--control-bg);
+    border: 1px solid hsl(var(--glass-edge));
+    box-shadow: var(--glass-rim), 0 1px 2px rgb(30 20 60 / 0.06), 0 8px 20px -12px rgb(40 30 90 / 0.25);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+  }
+
+  /* Primary button: copper glass. The gradient only darkens toward the
+     bottom, so white text keeps its AA contrast. */
+  .glass-primary {
+    background-image: linear-gradient(180deg, hsl(0 0% 100% / 0.1), transparent 45%, hsl(0 0% 0% / 0.14));
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.45),
+      inset 0 0 0 1px hsl(0 0% 100% / 0.12),
+      0 0 0 1px hsl(var(--primary) / 0.45),
+      0 10px 26px -10px hsl(var(--primary) / 0.6);
   }
 
   .shadow-frame {
@@ -315,4 +413,66 @@
   .after\:animate-border-beam::after {
     animation: none !important;
   }
+}
+
+/* ---- Liquid Glass: generic panes ----
+   Anything painted with bg-card is a pane: it blurs what is behind it and
+   catches a rim of light. :where() keeps this at zero specificity, so any
+   shadow or backdrop utility on the element still wins. */
+:where(.bg-card) {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-rim);
+}
+
+/* No backdrop-filter, or the visitor asked for less transparency: fall back
+   to solid cards so text never sits on an unblurred background. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-theme="dark"] .theme-scope {
+    --card-alpha: 1;
+    --surface-bg: hsl(var(--card));
+    --control-bg: hsl(var(--card));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="dark"] .theme-scope {
+    --card-alpha: 1;
+    --surface-bg: hsl(var(--card));
+    --control-bg: hsl(var(--card));
+    --glass-filter: none;
+    --wash: 0;
+  }
+}
+
+/* ---- Liquid Glass UI kit on Tailwind v3 ----
+   The kit (src/components/liquid-glass, copied verbatim) is written for
+   Tailwind v4. These are the few v4-only classes its accordion, dialog, input
+   and card use that v3 does not generate. Remove when the site moves to v4. */
+.border-black\/8 { border-color: rgb(0 0 0 / 0.08); }
+.ring-black\/8 { --tw-ring-color: rgb(0 0 0 / 0.08); }
+.bg-current\/8 { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+.text-current\/70 { color: color-mix(in srgb, currentColor 70%, transparent); }
+.placeholder\:text-current\/50::placeholder { color: color-mix(in srgb, currentColor 50%, transparent); }
+.bg-white\/\(--glass-accordion-tint\) { background-color: rgb(255 255 255 / var(--glass-accordion-tint)); }
+.bg-white\/\(--glass-card-tint\) { background-color: rgb(255 255 255 / var(--glass-card-tint)); }
+.bg-black\/\(--glass-dialog-dim\) { background-color: rgb(0 0 0 / var(--glass-dialog-dim)); }
+.backdrop-blur-\(--glass-accordion-blur\) { -webkit-backdrop-filter: blur(var(--glass-accordion-blur)); backdrop-filter: blur(var(--glass-accordion-blur)); }
+.backdrop-blur-\(--glass-card-blur\) { -webkit-backdrop-filter: blur(var(--glass-card-blur)); backdrop-filter: blur(var(--glass-card-blur)); }
+.overflow-visible\! { overflow: visible !important; }
+.bg-current\/10 { background-color: color-mix(in srgb, currentColor 10%, transparent); }
+.hover\:bg-current\/15:hover { background-color: color-mix(in srgb, currentColor 15%, transparent); }
+.size-5\.5 { width: 1.375rem; height: 1.375rem; }
+.h-\(--toast-front-height\) { height: var(--toast-front-height); }
+.group\/toast:not([data-front]) .group-\[\:not\(\[data-front\]\)\]\/toast\:opacity-\(--glass-toast-open\) { opacity: var(--glass-toast-open); }
+.size-9\! { width: 2.25rem !important; height: 2.25rem !important; }
+.px-0\! { padding-left: 0 !important; padding-right: 0 !important; }
+.\[\&_svg\]\:size-5\! svg { width: 1.25rem !important; height: 1.25rem !important; }
+[data-theme="dark"] .theme-scope .dark\:border-white\/8 { border-color: rgb(255 255 255 / 0.08); }
+[data-theme="dark"] .theme-scope .dark\:ring-white\/8 { --tw-ring-color: rgb(255 255 255 / 0.08); }
+[data-theme="dark"] .theme-scope .dark\:bg-black\/\(--glass-accordion-tint\) { background-color: rgb(0 0 0 / var(--glass-accordion-tint)); }
+[data-theme="dark"] .theme-scope .dark\:bg-\[\#282828\]\/\(--glass-card-tint-dark\) { background-color: rgb(40 40 40 / var(--glass-card-tint-dark)); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce\:blur-none\! { filter: none !important; }
 }

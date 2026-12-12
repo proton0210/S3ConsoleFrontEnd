@@ -23,7 +23,7 @@ export default function NavigationMenuDemo() {
                 href={item.href || ""}
                 className={cn(
                   navigationMenuTriggerStyle(),
-                  "h-9 rounded-full bg-transparent px-3.5 text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                  "h-8 rounded-full bg-transparent px-3 text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
                 )}
               >
                 {item.label}

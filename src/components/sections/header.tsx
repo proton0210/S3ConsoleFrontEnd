@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import Menu from "@/components/menu";
+import { GlassBadge, GlassButton } from "@/components/liquid-glass";
 import { ThemeSwitch } from "@/components/theme-switch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -35,29 +36,27 @@ export default function Header() {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
         scrolled
-          ? "border-b border-border/70 bg-background/70 backdrop-blur-xl"
+          ? "border-b border-[hsl(var(--glass-edge))] bg-background/60 shadow-[0_10px_30px_-20px_rgb(30_20_60/0.35)] backdrop-blur-2xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent"
       )}
     >
       {isHomePage && (
         <div
           className={cn(
-            "overflow-hidden bg-foreground text-background transition-all duration-300 ease-in-out",
+            "overflow-hidden bg-[hsl(240_14%_7%)] text-white transition-all duration-300 ease-in-out",
             showPromoBar ? "max-h-12 opacity-100" : "max-h-0 opacity-0"
           )}
           aria-hidden={!showPromoBar}
         >
           <div className="container flex min-h-10 items-center justify-center gap-3 px-4 py-2 text-xs sm:text-[13px]" aria-live="polite">
-            <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-foreground">
-              New
-            </span>
+            <GlassBadge className="bg-primary text-white">New</GlassBadge>
             <span className="font-medium">
               Tables + Buckets Suite<span className="hidden sm:inline"> — both Lifetime licenses for ${SUITE_PRICE_USD}</span>
             </span>
-            <span className="hidden text-background/60 sm:inline">Save ${SUITE_SAVINGS_USD}</span>
+            <span className="hidden text-white/60 sm:inline">Save ${SUITE_SAVINGS_USD}</span>
             <Link
               href={SUITE_PATH}
-              className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-[hsl(28_96%_64%)] underline-offset-4 hover:underline"
               tabIndex={showPromoBar ? 0 : -1}
               onClick={() => track("cta_clicked", { cta: "suite_promo", location: "header" })}
             >
@@ -88,33 +87,29 @@ export default function Header() {
         </Link>
 
         {!isDownloadsPage && (
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <nav className="glass-control absolute left-1/2 hidden -translate-x-1/2 rounded-full p-[3px] lg:block">
             <Menu />
           </nav>
         )}
 
         <div className="hidden items-center gap-2 lg:flex">
-          <ThemeSwitch />
+          <ThemeSwitch className="h-10 w-10" />
           <SignedOut>
             <Link
               href="/sign-in"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "text-muted-foreground hover:text-foreground"
+                "h-10 text-muted-foreground hover:text-foreground"
               )}
             >
               Sign in
             </Link>
-            <Link
-              href="/downloads"
-              className={cn(
-                buttonVariants({ size: "sm" }),
-                "group rounded-full px-4 font-semibold shadow-[0_0_0_1px_hsl(var(--primary)/0.4),0_8px_24px_-8px_hsl(var(--primary)/0.6)]"
-              )}
-            >
-              Download
-              <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            <GlassButton asChild material="tinted" className="bg-primary text-primary-foreground">
+              <Link href="/downloads" className="group">
+                Download
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </GlassButton>
           </SignedOut>
           <SignedIn>
                     <Link href="/account/invoices" className={buttonVariants({ variant: "ghost", size: "sm" })}>Invoices</Link>
@@ -128,15 +123,9 @@ export default function Header() {
               Billing
             </Link>
             {!isDownloadsPage && (
-              <Link
-                href="/downloads"
-                className={cn(
-                  buttonVariants({ size: "sm" }),
-                  "rounded-full px-4 font-semibold"
-                )}
-              >
-                Download Buckets
-              </Link>
+              <GlassButton asChild material="tinted" className="bg-primary text-primary-foreground">
+                <Link href="/downloads">Download Buckets</Link>
+              </GlassButton>
             )}
             <UserButton afterSignOutUrl="/" />
           </SignedIn>

@@ -8,6 +8,7 @@
  */
 "use client";
 import { createCheckout, CheckoutError } from "@/lib/checkout-client";
+import { Checkbox } from "@/components/liquid-glass/controls/Checkbox";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -350,14 +351,12 @@ function BuyPageContent() {
           </div>
 
           <div className="border-t border-border bg-muted/30 p-6 sm:px-8">
-            <label htmlFor="buy-terms" className="flex cursor-pointer select-none items-start gap-3 text-sm leading-6">
-              <input
-                id="buy-terms"
-                type="checkbox"
-                checked={termsAccepted}
-                onChange={(e) => setTermsAccepted(e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 rounded border-input accent-[hsl(var(--primary))]"
-              />
+            {/* Liquid Glass checkbox. The label wraps it, so the consent line
+                and its links stay exactly as written. */}
+            <label className="flex cursor-pointer select-none items-start gap-3 text-sm leading-6">
+              <span className="mt-0.5 shrink-0">
+                <Checkbox checked={termsAccepted} onChange={setTermsAccepted} label="" size="sm" color="#c1510f" name="buy-terms" />
+              </span>
               <span className="text-muted-foreground">
                 I agree to the{" "}
                 <a href="/terms" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-2">Terms of Service</a>,{" "}

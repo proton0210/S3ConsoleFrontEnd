@@ -1,6 +1,7 @@
 "use client";
 
 import { useInView } from "framer-motion";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { track } from "@/lib/analytics";
 import { ArrowRight, Check, Pause, Play, X } from "lucide-react";
 import Link from "next/link";
@@ -265,11 +266,11 @@ export default function WowReel() {
                   {i + 1} / {SLIDES.length}
                 </span>
               </div>
-              <Link
+              <Link data-glass-host=""
                 href="/downloads"
                 onClick={() => track("cta_clicked", { cta: "wow_download", location: "wow_reel", wow: slide.id })}
                 className={cn(buttonVariants({ size: "sm" }), "group rounded-full px-5 font-semibold")}
-              >
+              ><GlassLayer material="tinted" />
                 Try it on your own buckets
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>

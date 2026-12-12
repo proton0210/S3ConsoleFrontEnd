@@ -17,6 +17,7 @@ import { MaintenanceNotice } from "@/components/maintenance-notice";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PostHogIdentify } from "@/components/posthog-identify";
 import { ConsentBanner } from "@/components/consent-banner";
+import { GlassToaster } from "@/components/liquid-glass/glass-toast";
 import "./globals.css";
 
 const inter = Inter({
@@ -81,6 +82,8 @@ export default function RootLayout({
           >
             <MaintenanceNotice />
             {children}
+            {/* Liquid Glass toasts (copy confirmations). */}
+            <GlassToaster gather={false} side="bottom" />
           </ThemeProvider>
             <GoogleAnalytics gaId="G-W5G449QF3Y" />
             <RedditPixel />

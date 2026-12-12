@@ -1,28 +1,25 @@
 import Section from "@/components/section";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+  GlassAccordion,
+  GlassAccordionContent,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+} from "@/components/liquid-glass/glass-accordion";
 import { siteConfig } from "@/lib/config";
 
 export default function FAQ() {
   return (
     <Section title="FAQ" subtitle="Questions, answered">
       <div className="mx-auto mt-6 md:max-w-3xl">
-        <Accordion type="single" collapsible className="w-full divide-y divide-border border-y border-border">
-          {siteConfig.faqs.map((faq, idx) => (
-            <AccordionItem key={idx} value={faq.question} className="border-0">
-              <AccordionTrigger className="py-5 text-left text-base font-medium text-foreground hover:no-underline">
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="pb-5 text-[15px] leading-7 text-muted-foreground">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
+        {/* Liquid Glass tiles (WebGL2; plain tiles without it). */}
+        <GlassAccordion variant="tiles" className="w-full">
+          {siteConfig.faqs.map((faq) => (
+            <GlassAccordionItem key={faq.question} value={faq.question}>
+              <GlassAccordionTrigger>{faq.question}</GlassAccordionTrigger>
+              <GlassAccordionContent>{faq.answer}</GlassAccordionContent>
+            </GlassAccordionItem>
           ))}
-        </Accordion>
+        </GlassAccordion>
       </div>
       <p className="mt-10 text-center text-sm text-muted-foreground">
         Still have questions?{" "}

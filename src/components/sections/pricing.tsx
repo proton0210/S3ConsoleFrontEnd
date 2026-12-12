@@ -1,9 +1,11 @@
 "use client";
 
 import Section from "@/components/section";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import { GlassButton } from "@/components/liquid-glass";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, Layers } from "lucide-react";
 import Link from "next/link";
@@ -57,12 +59,12 @@ function SuiteOwnedBanner() {
         </p>
       </div>
       <div className="relative flex shrink-0 flex-col items-start gap-2 md:items-end">
-        <a
+        <a data-glass-host=""
           href={SUITE_PARTNER.downloadsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "outline" }), "h-11 gap-1.5 rounded-full px-6 font-semibold")}
-        >
+        ><GlassLayer material="clear" />
           Download Tables <ArrowUpRight className="h-4 w-4" />
         </a>
         <Link href={SUITE_PATH} className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">
@@ -139,11 +141,11 @@ function SuiteOfferCard({ currentPlan, there, pending }: { currentPlan: CurrentP
           <span className="text-sm text-muted-foreground">one-time</span>
         </p>
         {href ? (
-          <Link
+          <Link data-glass-host=""
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={cn(buttonVariants({ variant: "default" }), "h-11 gap-1.5 rounded-full px-6 font-semibold")}
-          >
+          ><GlassLayer material="tinted" />
             {label} <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (
@@ -208,26 +210,24 @@ export default function PricingSection() {
                 </span>
               )}
             </div>
-            <div className="mt-6 flex items-baseline gap-x-2">
+            <div className="mt-6 flex flex-wrap content-start items-baseline gap-x-2 md:min-h-[4.25rem]">
               <span className="text-5xl font-semibold tracking-[-0.04em] text-foreground">
                 {plan.price}
               </span>
               <span className="text-sm text-muted-foreground">{plan.period}</span>
             </div>
-            <p className="mt-3 min-h-[2.5rem] text-sm text-muted-foreground">{plan.description}</p>
+            <p className="mt-3 min-h-[2.5rem] text-sm text-muted-foreground md:min-h-[3.75rem]">{plan.description}</p>
 
             {action.kind === "checkout" ? (
-              <Link
-                href={plan.href}
-                className={cn(
-                  buttonVariants({ variant: showPopular ? "default" : "outline" }),
-                  "mt-7 h-11 w-full rounded-full font-semibold",
-                  !showPopular &&
-                    "border-border bg-foreground/[0.03] hover:bg-foreground/[0.08]"
-                )}
+              <GlassButton
+                asChild
+                material={showPopular ? "tinted" : "clear"}
+                className={cn("mt-7 w-full", showPopular && "bg-primary text-primary-foreground")}
               >
-                {tier === "team" && currentPlan !== "none" ? "Buy for your team" : plan.buttonText}
-              </Link>
+                <Link href={plan.href}>
+                  {tier === "team" && currentPlan !== "none" ? "Buy for your team" : plan.buttonText}
+                </Link>
+              </GlassButton>
             ) : (
               <PlanActionButton action={action} className="mt-7" />
             )}

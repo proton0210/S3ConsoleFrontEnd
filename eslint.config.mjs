@@ -11,6 +11,7 @@ export default defineConfig([
     "build/**",
     "third_party/**",
     "vendor/**", // Reviewed third-party source; tested by test:security.
+    "src/components/liquid-glass/**", // Liquid Glass UI kit, copied verbatim (MIT); not ours to restyle.
     "next-env.d.ts",
   ]),
 ]);

@@ -9,6 +9,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, X } from "lucide-react";
@@ -318,6 +319,7 @@ export function CopyField({ value, label = "Copy", onDark = false, className }: 
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(value);
+            toast.success("Copied to clipboard");
             setCopied(true);
             if (timer.current) clearTimeout(timer.current);
             timer.current = setTimeout(() => setCopied(false), 1800);

@@ -1,6 +1,7 @@
 "use client";
 
 import { Icons } from "@/components/icons";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import { buttonVariants } from "@/components/ui/button";
 import { THEMED_ROUTES } from "@/components/theme-switch";
 import {
@@ -109,37 +110,37 @@ export default function DrawerMenu() {
             </div>
           </div>
           <SignedOut>
-            <Link
+            <Link data-glass-host=""
               href="/sign-in"
               onClick={() => setOpen(false)}
               className={cn(buttonVariants({ variant: "outline" }), "h-11")}
-            >
+            ><GlassLayer material="clear" />
               Sign In
             </Link>
-            <Link
+            <Link data-glass-host=""
               href="/downloads"
               onClick={() => setOpen(false)}
               className={cn(
                 buttonVariants({ variant: "default" }),
                 "h-11 w-full sm:w-auto text-primary-foreground flex gap-2"
               )}
-            >
+            ><GlassLayer material="tinted" />
               Download Now
             </Link>
           </SignedOut>
           <SignedIn>
-            <Link href="/account/billing" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}>Billing</Link>
-            <Link href="/account/invoices" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}>Invoices &amp; receipts</Link>
-            <Link href="/account/team" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}>Team</Link>
+            <Link data-glass-host="" href="/account/billing" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}><GlassLayer material="clear" />Billing</Link>
+            <Link data-glass-host="" href="/account/invoices" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}><GlassLayer material="clear" />Invoices &amp; receipts</Link>
+            <Link data-glass-host="" href="/account/team" onClick={() => setOpen(false)} className={buttonVariants({ variant: "outline" })}><GlassLayer material="clear" />Team</Link>
             {!isDownloadsPage && (
-              <Link
+              <Link data-glass-host=""
                 href="/downloads"
                 onClick={() => setOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "default" }),
                   "h-11 w-full sm:w-auto text-primary-foreground"
                 )}
-              >
+              ><GlassLayer material="tinted" />
                 Download Buckets
               </Link>
             )}

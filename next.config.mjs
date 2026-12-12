@@ -36,6 +36,13 @@ const securityHeaders = [
   },
 ];
 
+// Local preview without Clerk keys: `npm run dev:noauth` swaps Clerk for a
+// signed-out stand-in (dev-stubs/). Refused outside local development.
+const clerkBypass = process.env.CLERK_BYPASS === "1";
+if (clerkBypass && process.env.NODE_ENV === "production") {
+  throw new Error("CLERK_BYPASS is for local development only. Unset it to build.");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -45,6 +52,14 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   turbopack: {
     root: process.cwd(),
+    ...(clerkBypass
+      ? {
+          resolveAlias: {
+            "@clerk/nextjs": "./dev-stubs/clerk.tsx",
+            "@clerk/nextjs/server": "./dev-stubs/clerk-server.ts",
+          },
+        }
+      : {}),
   },
   async headers() {
     return [

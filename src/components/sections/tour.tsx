@@ -8,13 +8,13 @@ import {
   useMotionValue,
 } from "framer-motion";
 import { Bot, History, Inbox, LayoutGrid, Pause, PiggyBank, Play, Search, ShieldCheck } from "lucide-react";
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 
 import { ProductShot, type ProductShotName } from "@/components/product-shot";
 import Section from "@/components/section";
 import { ReleaseBadge, WHATS_NEW_LABEL } from "@/components/sections/whats-new";
 import { EASE_OUT, SPRING, useCalm, useHydrated } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { GlassTabs } from "@/components/liquid-glass";
 
 type Stop = {
   id: string;
@@ -111,7 +111,6 @@ export default function Tour() {
   // Autoplay stops for good once the visitor takes control.
   const [userStopped, setUserStopped] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const inView = useInView(ref, { amount: 0.35 });
   const autoplay = mounted && !calm && !userStopped;
   const running = autoplay && inView && !hovered && !focused;
@@ -129,25 +128,11 @@ export default function Tour() {
     }
   });
 
-  const select = (i: number, focus = false) => {
+  const select = (i: number) => {
+    if (i < 0) return;
     progress.set(0);
     setActive(i);
     setUserStopped(true);
-    if (focus) tabs.current[i]?.focus();
-  };
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const last = STOPS.length - 1;
-    const map: Record<string, number> = {
-      ArrowRight: active === last ? 0 : active + 1,
-      ArrowLeft: active === 0 ? last : active - 1,
-      Home: 0,
-      End: last,
-    };
-    if (e.key in map) {
-      e.preventDefault();
-      select(map[e.key], true);
-    }
   };
 
   // On phones the tab row scrolls sideways: keep the active tab in view
@@ -155,7 +140,7 @@ export default function Tour() {
   const tablist = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const list = tablist.current;
-    const tab = tabs.current[active];
+    const tab = list?.querySelector<HTMLElement>("[data-glass-highlight]")?.parentElement;
     if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
     const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
     list.scrollTo({ left, behavior: calm ? "auto" : "smooth" });
@@ -182,71 +167,49 @@ export default function Tour() {
       >
         {/* Tabs */}
         <div className="flex items-center gap-2 sm:justify-center">
+          {/* Liquid Glass tabs: the selection slides as a glass lens (WebGL2,
+              plain pills without it). A radiogroup: arrow keys move it. */}
           <div
             ref={tablist}
-            role="tablist"
-            aria-label="Product tour"
-            onKeyDown={onKeyDown}
-            className="no-scrollbar relative -mx-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:px-0"
+            className="no-scrollbar relative -mx-4 flex snap-x overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:px-0"
           >
-            {STOPS.map((s, i) => {
-              const Icon = s.icon;
-              const on = i === active;
-              return (
-                <button
-                  key={s.id}
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  id={`tour-tab-${s.id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={on}
-                  aria-controls="tour-panel"
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => select(i)}
-                  className={cn(
-                    "relative min-h-[40px] shrink-0 snap-start overflow-hidden rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    on
-                      ? "border-primary/40 text-foreground"
-                      : "border-border bg-foreground/[0.02] text-muted-foreground hover:border-primary/30 hover:text-foreground"
-                  )}
-                >
-                  {on && (
-                    <motion.span
-                      layoutId="tour-pill"
-                      aria-hidden
-                      className="absolute inset-0 rounded-full bg-primary/10"
-                      transition={calm ? { duration: 0 } : SPRING}
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    <Icon className={cn("h-4 w-4", on && "text-primary")} />
-                    {s.label}
-                    {s.upcoming && (
-                      <>
-                        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
-                        <span className="sr-only">({WHATS_NEW_LABEL})</span>
-                      </>
-                    )}
-                  </span>
-                  {on && autoplay && (
-                    <motion.span
-                      aria-hidden
-                      className="absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-primary"
-                      style={{ scaleX: progress }}
-                    />
-                  )}
-                </button>
-              );
-            })}
+            <GlassTabs
+              aria-label="Product tour"
+              size="lg"
+              value={stop.id}
+              onValueChange={(id) => select(STOPS.findIndex((s) => s.id === id))}
+              options={STOPS.map((s, i) => {
+                const Icon = s.icon;
+                const on = i === active;
+                return {
+                  value: s.id,
+                  // The dot's meaning goes in the name, not in hidden text: the
+                  // glass lens repaints the text it passes, hidden or not.
+                  "aria-label": s.upcoming ? `${s.label} (${WHATS_NEW_LABEL})` : undefined,
+                  icon: <Icon />,
+                  label: (
+                    <span className="inline-flex items-center gap-2">
+                      {s.label}
+                      {s.upcoming && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />}
+                      {on && autoplay && (
+                        <motion.span
+                          aria-hidden
+                          className="absolute inset-x-0 -bottom-1.5 h-[2px] origin-left rounded-full bg-primary"
+                          style={{ scaleX: progress }}
+                        />
+                      )}
+                    </span>
+                  ),
+                };
+              })}
+            />
           </div>
           {autoplay || userStopped ? (
             <button
               type="button"
               onClick={() => setUserStopped((v) => !v)}
               aria-label={userStopped ? "Play tour" : "Pause tour"}
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
             >
               {userStopped ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
@@ -280,9 +243,9 @@ export default function Tour() {
           />
           <div
             id="tour-panel"
-            role="tabpanel"
+            role="region"
             tabIndex={0}
-            aria-labelledby={`tour-tab-${stop.id}`}
+            aria-label={`Product tour: ${stop.label}`}
             className="surface shadow-frame relative aspect-[5/4] overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[16/10]"
           >
             <AnimatePresence initial={false}>
