@@ -134,8 +134,13 @@
     }
   }
 
+  /* The page colour sits on <html> so the fixed colour stage (body::before)
+     shows on every page, in both themes. */
+  html {
+    @apply bg-background;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
 
   /* Make blog (prose) tables scroll horizontally on small screens instead of
@@ -195,7 +200,7 @@
     }
   }
 
-  [data-theme="dark"] .theme-scope {
+  [data-theme="dark"] {
     color-scheme: dark;
     --background: 240 12% 4%;
     --foreground: 240 10% 96%;
@@ -233,9 +238,13 @@
     --control-bg: linear-gradient(180deg, hsl(240 10% 96% / 0.12), hsl(240 10% 96% / 0.05));
   }
 
+  /* .theme-scope pins color-scheme to light above; follow the toggle. */
+  [data-theme="dark"] .theme-scope {
+    color-scheme: dark;
+  }
+
   /* Avoid a white flash on overscroll when a themed page is dark. */
-  html[data-theme="dark"]:has(.theme-scope),
-  html[data-theme="dark"]:has(.theme-scope) body {
+  html[data-theme="dark"] {
     background-color: hsl(240 12% 4%);
   }
 }
@@ -339,7 +348,7 @@
   }
   /* Redeclared on the dark scope so var(--primary) resolves to the dark primary
      (custom properties resolve var() where they are declared, not where used). */
-  [data-theme="dark"] .theme-scope {
+  [data-theme="dark"] {
     --acct-accent: var(--primary);
     --acct-accent-ink: var(--primary);
     --acct-hero: 240 9% 9%;
@@ -429,7 +438,7 @@
    to solid cards so text never sits on an unblurred background. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root,
-  [data-theme="dark"] .theme-scope {
+  [data-theme="dark"] {
     --card-alpha: 1;
     --surface-bg: hsl(var(--card));
     --control-bg: hsl(var(--card));
@@ -437,7 +446,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   :root,
-  [data-theme="dark"] .theme-scope {
+  [data-theme="dark"] {
     --card-alpha: 1;
     --surface-bg: hsl(var(--card));
     --control-bg: hsl(var(--card));
@@ -469,10 +478,10 @@
 .size-9\! { width: 2.25rem !important; height: 2.25rem !important; }
 .px-0\! { padding-left: 0 !important; padding-right: 0 !important; }
 .\[\&_svg\]\:size-5\! svg { width: 1.25rem !important; height: 1.25rem !important; }
-[data-theme="dark"] .theme-scope .dark\:border-white\/8 { border-color: rgb(255 255 255 / 0.08); }
-[data-theme="dark"] .theme-scope .dark\:ring-white\/8 { --tw-ring-color: rgb(255 255 255 / 0.08); }
-[data-theme="dark"] .theme-scope .dark\:bg-black\/\(--glass-accordion-tint\) { background-color: rgb(0 0 0 / var(--glass-accordion-tint)); }
-[data-theme="dark"] .theme-scope .dark\:bg-\[\#282828\]\/\(--glass-card-tint-dark\) { background-color: rgb(40 40 40 / var(--glass-card-tint-dark)); }
+[data-theme="dark"] .dark\:border-white\/8 { border-color: rgb(255 255 255 / 0.08); }
+[data-theme="dark"] .dark\:ring-white\/8 { --tw-ring-color: rgb(255 255 255 / 0.08); }
+[data-theme="dark"] .dark\:bg-black\/\(--glass-accordion-tint\) { background-color: rgb(0 0 0 / var(--glass-accordion-tint)); }
+[data-theme="dark"] .dark\:bg-\[\#282828\]\/\(--glass-card-tint-dark\) { background-color: rgb(40 40 40 / var(--glass-card-tint-dark)); }
 @media (prefers-reduced-motion: reduce) {
   .motion-reduce\:blur-none\! { filter: none !important; }
 }

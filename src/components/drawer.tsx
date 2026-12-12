@@ -20,7 +20,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { IoMenuSharp } from "react-icons/io5";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { ThemedUserButton } from "@/components/auth/clerk-theme";
 
 export default function DrawerMenu() {
   const pathname = usePathname();
@@ -145,7 +146,7 @@ export default function DrawerMenu() {
               </Link>
             )}
             <div className="flex justify-center">
-              <UserButton afterSignOutUrl="/" />
+              <ThemedUserButton afterSignOutUrl="/" />
             </div>
           </SignedIn>
         </DrawerFooter>

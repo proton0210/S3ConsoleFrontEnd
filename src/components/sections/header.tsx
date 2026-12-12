@@ -11,7 +11,8 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { ThemedUserButton } from "@/components/auth/clerk-theme";
 import { ArrowRight } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { SUITE_PATH, SUITE_PRICE_USD, SUITE_SAVINGS_USD } from "@/lib/suite-offer";
@@ -127,7 +128,7 @@ export default function Header() {
                 <Link href="/downloads">Download Buckets</Link>
               </GlassButton>
             )}
-            <UserButton afterSignOutUrl="/" />
+            <ThemedUserButton afterSignOutUrl="/" />
           </SignedIn>
         </div>
         <div className="flex items-center gap-3 text-foreground lg:hidden">

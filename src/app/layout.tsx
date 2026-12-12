@@ -66,12 +66,12 @@ export default function RootLayout({
         </head>
         <body
           className={cn(
-            "min-h-screen bg-background antialiased w-full mx-auto scroll-smooth",
+            "min-h-screen antialiased w-full mx-auto scroll-smooth",
             inter.variable
           )}
         >
           {/* Remembers each visitor's light/dark choice (default light).
-              Only pages wrapped in .theme-scope react to it. */}
+              Every page follows it: the dark tokens sit on <html data-theme>. */}
           <ThemeProvider
             attribute="data-theme"
             defaultTheme="light"

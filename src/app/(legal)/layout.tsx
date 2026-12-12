@@ -5,7 +5,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen">
         <div className="max-w-3xl mx-auto px-6 pt-8">
           <Link
             href="/"

@@ -1,4 +1,4 @@
-import { SignUp } from "@clerk/nextjs";
+import { ThemedSignUp } from "@/components/auth/clerk-theme";
 import { TermsAndConditions } from "@/components/terms-and-conditions";
 import Link from "next/link";
 
@@ -8,7 +8,7 @@ export default function SignUpPage() {
       {/* fallbackRedirectUrl (not forceRedirectUrl) so Clerk honors the
           ?redirect_url=... query param when present — e.g. pricing-page
           checkout flow that needs to land on /buy?tier=... post-signup. */}
-      <SignUp fallbackRedirectUrl="/downloads" />
+      <ThemedSignUp fallbackRedirectUrl="/downloads" />
       <div className="text-center text-sm text-muted-foreground">
         By creating an account, you agree to our <TermsAndConditions /> and{" "}
         <Link

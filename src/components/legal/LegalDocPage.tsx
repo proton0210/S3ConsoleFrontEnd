@@ -21,7 +21,7 @@ export default function LegalDocPage({ filename }: LegalDocPageProps) {
   // component renders only the document body.
   return (
     <div className="max-w-3xl mx-auto px-5 pt-6 pb-16 sm:px-10">
-      <article className="prose prose-neutral max-w-none">
+      <article className="prose prose-neutral max-w-none dark:prose-invert">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
       </article>
     </div>

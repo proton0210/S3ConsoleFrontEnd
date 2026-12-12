@@ -12,7 +12,7 @@ const config = {
   prefix: "",
   // `dark:` utilities apply inside a .theme-scope page when the visitor
   // picks dark mode in the header toggle (next-themes sets data-theme).
-  darkMode: ["selector", '[data-theme="dark"] .theme-scope'],
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     container: {
       center: true,

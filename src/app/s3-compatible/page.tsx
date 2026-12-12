@@ -268,7 +268,7 @@ export default function S3CompatiblePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen">
         {/* Hero */}
         <section className="mx-auto max-w-5xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
           <nav className="mb-4 text-xs text-muted-foreground" aria-label="Breadcrumb">
@@ -335,7 +335,7 @@ export default function S3CompatiblePage() {
         <section className="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
           <figure className="mx-auto max-w-[720px]">
             <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_40px_100px_-40px_rgb(20_15_10/0.35)]">
-              <ProductShot name="compatible-matrix" priority themed={false} sizes="(max-width: 768px) 100vw, 720px" />
+              <ProductShot name="compatible-matrix" priority sizes="(max-width: 768px) 100vw, 720px" />
             </div>
             <figcaption className="mt-3 text-center text-sm text-muted-foreground">
               The compatibility preview Buckets shows before you connect, here for MinIO (sample data).

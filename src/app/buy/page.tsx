@@ -8,6 +8,7 @@
  */
 "use client";
 import { createCheckout, CheckoutError } from "@/lib/checkout-client";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Checkbox } from "@/components/liquid-glass/controls/Checkbox";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -485,6 +486,8 @@ const ORDER: Record<Tier, { name: string; price: number; cadence: string; summar
 function CheckoutFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="theme-scope relative isolate flex min-h-screen flex-col items-center bg-background px-4 py-10 text-foreground sm:py-16">
+      {/* Checkout has no site header, so the theme switch sits in the corner. */}
+      <ThemeSwitch className="absolute right-4 top-4" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(60%_60%_at_50%_0%,hsl(var(--acct-accent)/0.12),transparent_70%)]" />
       <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold tracking-tight">
         Buckets <span className="font-normal text-muted-foreground">by ServerlessCreed</span>

@@ -92,7 +92,7 @@ export default function AwsS3GuiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen">
         {/* Hero */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
@@ -143,7 +143,7 @@ export default function AwsS3GuiPage() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             </div>
-            <ProductShot name="workspace" priority themed={false} sizes="(max-width: 1200px) 100vw, 1150px" />
+            <ProductShot name="workspace" priority sizes="(max-width: 1200px) 100vw, 1150px" />
           </div>
           <figcaption className="mt-3 text-center text-sm text-muted-foreground">
             The Buckets desktop app with three AWS accounts open in tabs and the object inspector beside the file list (sample data).
