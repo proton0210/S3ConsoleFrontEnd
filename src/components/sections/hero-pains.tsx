@@ -118,8 +118,8 @@ export const PAINS: Pain[] = [
     fix: "Search object keys across every bucket in the account.",
     instead: "aws s3 ls s3://$b --recursive | grep q3",
     shot: "searchall",
-    view: { cx: 45.5, cy: 24, w: 44 },
-    box: { x: 31.72, y: 12.8, w: 29.2, h: 3.7 },
+    view: { cx: 27, cy: 24, w: 44 },
+    box: { x: 14.52, y: 13.05, w: 28.13, h: 3.6 },
     outcome: "6 results across 4 buckets",
   },
   {

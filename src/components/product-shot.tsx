@@ -13,6 +13,11 @@ import { cn } from "@/lib/utils";
  * next release. They were captured on 14 Oct 2026 at 2x from the
  * next-release renderer build in its E2E mock mode with the Northstar sample
  * data, so they too contain no real accounts, keys or customer objects.
+ *
+ * All 28 pairs were captured again on 13 Dec 2026 from the current app with
+ * its Liquid Glass look ("Light glass" setting), same sample data, 2x. Sizes
+ * are unchanged except profiles and palette. The capture scripts are in
+ * "Claude outputs/site-shots-2026-12-13/new/capture".
  */
 export const PRODUCT_SHOTS = {
   workspace: {
@@ -22,13 +27,13 @@ export const PRODUCT_SHOTS = {
   },
   profiles: {
     w: 560,
-    h: 1436,
+    h: 1540,
     alt: "Buckets profile switcher listing saved AWS SSO, CLI and access key accounts",
   },
   palette: {
-    w: 1280,
-    h: 1068,
-    alt: "Buckets command palette with quick actions for the selected bucket and object",
+    w: 1360,
+    h: 1148,
+    alt: "Buckets command palette listing the Home, Browse, Operate, Build and CloudFront workspaces, documentation and a recent object",
   },
   search: {
     w: 1000,

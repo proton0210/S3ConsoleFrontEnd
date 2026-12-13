@@ -2,7 +2,7 @@
 
 # Buckets — Feature Reference (website)
 
-App version 2.9.9. This list is generated from the app's command registry, so it always matches what ships. Every feature links to its page under [/docs](https://buckets.serverlesscreed.com/docs).
+App version 2.10.0. This list is generated from the app's command registry, so it always matches what ships. Every feature links to its page under [/docs](https://buckets.serverlesscreed.com/docs).
 
 ## Workspaces
 
@@ -23,6 +23,7 @@ App version 2.9.9. This list is generated from the app's command registry, so it
 - **Search in this bucket** — Browse › Breadcrumbs · [docs](/docs/in-bucket-search)
 - **Filter objects on this page** — Browse › Filter bar · [docs](/docs/object-filter)
 - **Refresh object list** — Browse · [docs](/docs/browsing-objects)
+- **Go to path…** — Browse · [docs](/docs/browsing-objects)
 - **Go to parent folder** — Browse · [docs](/docs/browsing-objects)
 - **Share a deep link to this location** — Browse › More › Bucket · [docs](/docs/deep-links)
 - **Copy static website URL** — Browse › More › Transfer · [docs](/docs/static-website)
@@ -154,8 +155,10 @@ App version 2.9.9. This list is generated from the app's command registry, so it
 - **Add to Finder or Explorer** — Browse › More › Bucket · [docs](/docs/finder-explorer-drives)
 - **Finder and Explorer drives** — Home › Quick actions · [docs](/docs/finder-explorer-drives)
 - **Connect S3-compatible storage** — Home › Quick actions · [docs](/docs/s3-compatible-connections)
+- **Storage class for uploads…** — Browse › More › Transfer · [docs](/docs/uploading)
 - **Transfers panel** — Top bar › More › Transfers · [docs](/docs/transfers-panel)
 - **Rename or move this folder** — Browse › Folder actions · [docs](/docs/renaming-objects)
+- **Trusted redirect hosts…** — Home › Quick actions › S3-compatible · [docs](/docs/s3-compatible-connections)
 - **S3-compatible provider feature support** — Home › Quick actions › S3-compatible · [docs](/docs/s3-compatible-connections)
 - **Virtual drive setup guide** — Browse › More › Bucket › Virtual drive · [docs](/docs/virtual-drive-setup)
 - **SFTP / WebDAV / FTPS mounts** — Home › Quick actions · [docs](/docs/external-protocols)
@@ -266,6 +269,7 @@ App version 2.9.9. This list is generated from the app's command registry, so it
 - **Billing & invoices** — Top bar › Profile menu · [docs](/docs/account-and-billing)
 - **Contact support** — Top bar › Profile menu · [docs](/docs/support)
 - **Log out** — Top bar › Profile menu · [docs](/docs/account-and-billing)
+- **Sign in with a credential URL…** — Account › Sign-in help · [docs](/docs/access-keys-auth)
 - **Auth doctor** — Account › Sign-in help · [docs](/docs/auth-doctor)
 - **Copy diagnostics for support** — Top bar › Profile menu › Contact support · [docs](/docs/support)
 - **TLS & proxy settings** — Account › Network · [docs](/docs/tls-and-proxy)
