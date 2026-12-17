@@ -9,6 +9,8 @@ const files = {
   trust: read("src/content/legal/trust.md"),
   marketplace: read("src/content/legal/marketplace-eula.md"),
   privacy: read("src/content/legal/privacy.md"),
+  itReview: read("src/content/legal/it-review.md"),
+  downloads: read("src/app/downloads/page.tsx"),
   middleware: read("src/middleware.ts"),
   sitemap: read("src/app/sitemap.ts"),
   navigation: read("src/components/sections/footer.tsx"),
@@ -58,6 +60,30 @@ const requireText = (file, label, value) => {
   requireText(files.privacy, "Privacy Policy", value),
 );
 requireText(files.middleware, "Public routes", '"/trust"');
+// The IT review summary restates the Trust Center for reviewers. It must stay
+// public, and it must keep saying what is unsigned, untested and not held.
+requireText(files.middleware, "Public routes", '"/trust/(.*)"');
+requireText(files.sitemap, "Sitemap", "/trust/it-review");
+[
+  "ServerlessCreed, Mumbai, India",
+  "not** Authenticode-signed",
+  "penetration test has not yet been completed",
+  "Packages are not signed yet",
+  "No third-party security certification is claimed",
+].forEach((value) => requireText(files.itReview, "IT review summary", value));
+requireText(files.trust, "Trust Center", "ServerlessCreed, Mumbai, India");
+// December 18, 2026: the Microsoft Store edition is the Windows default. The
+// direct installer is the only edition with Explorer drives, so it may be
+// linked, but never without saying it is not code-signed. Scoop installs the
+// same unsigned build without a label, so it stays off the page.
+if (/Buckets-windows-x64\.exe/i.test(files.downloads)) {
+  requireText(files.downloads, "Downloads page (direct Windows installer)", "not code-signed yet");
+  requireText(files.downloads, "Downloads page (direct Windows installer)", "SmartScreen");
+}
+if (/scoop install/i.test(files.downloads)) {
+  failures.push("Downloads page must not offer the Scoop package (unsigned build, no label)");
+}
+requireText(files.itReview, "IT review summary", "does not include Explorer drives");
 requireText(files.middleware, "Public routes", '"/marketplace-eula"');
 requireText(files.middleware, "Public routes", '"/marketplace"');
 requireText(files.sitemap, "Sitemap", "/trust");

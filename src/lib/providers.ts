@@ -209,7 +209,7 @@ export const STATUS_MEANING: Record<CapabilityStatus, string> = {
 export const EVERYWHERE = [
   "Browse, upload, download and preview",
   "Edit in place, with a conflict check before each save",
-  "Finder and Explorer drives",
+  "Finder drives, and Explorer drives with the direct Windows installer",
   "Presigned links, where the provider supports them",
   "AI agent access over MCP, with your approval",
   "Time Travel, on providers with versioning",

@@ -10,13 +10,13 @@ import { EASE_OUT, SPRING, useCalm, useHydrated } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
-/* The hero's rotating pains. Everything that carries the message      */
-/* changes together from one index: the headline, the pain and its     */
-/* fix, the screenshot (already framed on the control that does the    */
-/* job), the click box and the outcome chip.                           */
+/* The hero's jobs. The headline is fixed (hero.tsx). Everything else   */
+/* changes together from one index: the tab, the pain and its fix,     */
+/* the screenshot (already framed on the control that does the job),   */
+/* the click box and the outcome chip.                                 */
 /*                                                                     */
 /* One slide, 3.5 s:                                                   */
-/*   0.0  picture crossfades in; headline, pain and fix fade in as one */
+/*   0.0  picture crossfades in; the pain and its fix fade in as one   */
 /*   0.25 cursor glides to the control                                 */
 /*   0.85 click: ripple and ring                                       */
 /*   0.95 outcome chip, always bottom left                             */
@@ -44,12 +44,21 @@ const STAGE = 3 / 2;
 /** A view of a screenshot: centre and width, in percent of the image. */
 type View = { cx: number; cy: number; w: number };
 
+/** The two rows of tabs. They answer "how often would I need this?" before it is asked. */
+export const PAIN_GROUPS = [
+  { id: "daily", label: "Most days" },
+  { id: "rare", label: "A few times a year" },
+] as const;
+type PainGroup = (typeof PAIN_GROUPS)[number]["id"];
+
 type Pain = {
   /** Also the deep link: /?wow=<id> opens on this slide, paused. */
   id: string;
-  /** Two lines, each short enough to stay on one line at every width. The accent ends line two. */
-  headline: [string, string];
-  accent: string;
+  /** The tab: the job in two or three words. */
+  tab: string;
+  group: PainGroup;
+  /** Needs an AWS connection; the slide says so (see "Storage providers" in the claims doc). */
+  aws?: boolean;
   pain: string;
   fix: string;
   /** The command a developer would reach for otherwise. Must be a real, runnable form. */
@@ -68,76 +77,29 @@ type Pain = {
 
 // Written for developers: the pains are ones you hit at a terminal, the words
 // are the ones the AWS CLI and SDKs use, and each slide names the command it
-// replaces. Order matters, because many visitors see only the first one or two.
-// Pain lines stay provider-neutral where the feature is: agent access works on
-// S3-compatible connections too, so that slide does not say "AWS credentials".
+// replaces. The first slide is the one a visitor sees on landing, so it is the
+// job that best shows the fixed headline: a change you review before it runs.
+// After it the slides play in array order.
 export const PAINS: Pain[] = [
   {
-    id: "agents",
-    headline: ["Give your agent S3,", "not your keys."],
-    accent: "your keys.",
-    pain: "Your coding agent wants your access keys.",
-    fix: "A local MCP server for Claude Code and Cursor. Writes wait for you.",
-    // Not the secret-key variable name: scripts/check-bundle-for-secrets.js blocks any
-    // client chunk that contains it, and that check must stay strict.
-    instead: "aws configure export-credentials --profile prod",
-    shot: "mcp-approval",
-    view: { cx: 50, cy: 80, w: 100 },
-    box: { x: 82.44, y: 93.02, w: 11.61, h: 3.37 },
-    outcome: "Nothing is written until you approve",
-  },
-  {
-    id: "auth-doctor",
-    headline: ["Debug a 403", "without the guesswork."],
-    accent: "the guesswork.",
-    pain: "AccessDenied, and no hint which credential failed.",
-    fix: "Auth Doctor walks the credential chain and names the fix.",
-    instead: "aws sts get-caller-identity --profile prod",
-    shot: "authdoctor",
-    view: { cx: 50, cy: 72, w: 100 },
-    box: { x: 5.92, y: 67.85, w: 88.15, h: 11.42 },
-    outcome: "The fix: sign in with SSO again",
-  },
-  {
     id: "time-travel",
-    headline: ["Roll the bucket back", "past the bad deploy."],
-    accent: "bad deploy.",
+    tab: "Roll back a deploy",
+    group: "rare",
     pain: "A deploy script overwrote half the bucket.",
     fix: "Pick a timestamp, review the changes, restore. Needs versioning.",
     instead: "aws s3api list-object-versions | jq | xargs",
     shot: "timetravel",
-    view: { cx: 69, cy: 80, w: 62 },
-    box: { x: 70.8, y: 91.71, w: 24.8, h: 3.85 },
+    // Framed on the evidence, not on the red restore button: the date, and the
+    // change window that says what a restore would bring back. The headline
+    // promises a review step, so the first picture has to show one.
+    view: { cx: 31, cy: 27, w: 62 },
+    box: { x: 2.44, y: 29.81, w: 21.88, h: 5.89 },
     outcome: "412 deleted objects, back",
   },
   {
-    id: "search",
-    headline: ["Grep every bucket", "from one box."],
-    accent: "one box.",
-    pain: "Which bucket was that key in?",
-    fix: "Search object keys across every bucket in the account.",
-    instead: "aws s3 ls s3://$b --recursive | grep q3",
-    shot: "searchall",
-    view: { cx: 27, cy: 24, w: 44 },
-    box: { x: 14.52, y: 13.05, w: 28.13, h: 3.6 },
-    outcome: "6 results across 4 buckets",
-  },
-  {
-    id: "presign",
-    headline: ["Copy the URI, the ARN", "or a presigned URL."],
-    accent: "presigned URL.",
-    pain: "The s3:// URI, the ARN or a presigned link. Again.",
-    fix: "Each is one click in the object inspector.",
-    instead: "aws s3 presign s3://b/key --expires-in 900",
-    shot: "inspector",
-    view: { cx: 50, cy: 21, w: 100 },
-    box: { x: 48.58, y: 32.0, w: 25.83, h: 3.14 },
-    outcome: "Presigned URL, valid 15 minutes",
-  },
-  {
     id: "folder-move",
-    headline: ["Rename a prefix and", "see the cost first."],
-    accent: "cost first.",
+    tab: "Rename a prefix",
+    group: "rare",
     pain: "S3 has no rename: it is a copy and a delete per object.",
     fix: "Get request counts and cost up front. Resumes if it stops.",
     instead: "aws s3 mv s3://b/old/ s3://b/new/ --recursive",
@@ -148,8 +110,9 @@ export const PAINS: Pain[] = [
   },
   {
     id: "money-leaks",
-    headline: ["Find what S3 is", "quietly costing you."],
-    accent: "costing you.",
+    tab: "Find cost leaks",
+    group: "rare",
+    aws: true,
     pain: "Old versions and dead multipart uploads still cost you.",
     fix: "A read-only scan finds them and drafts the lifecycle rule.",
     instead: "aws s3api list-multipart-uploads --bucket b",
@@ -157,6 +120,42 @@ export const PAINS: Pain[] = [
     view: { cx: 39, cy: 46, w: 43 },
     box: { x: 34.03, y: 56.95, w: 17.12, h: 2.7 },
     outcome: "$9.48 a month, estimated, from one fix",
+  },
+  {
+    id: "search",
+    tab: "Find a key",
+    group: "daily",
+    pain: "Which bucket was that key in?",
+    fix: "Search object keys across every bucket in the account.",
+    instead: "aws s3 ls s3://$b --recursive | grep q3",
+    shot: "searchall",
+    view: { cx: 27, cy: 24, w: 44 },
+    box: { x: 14.52, y: 13.05, w: 28.13, h: 3.6 },
+    outcome: "6 results across 4 buckets",
+  },
+  {
+    id: "presign",
+    tab: "Presign a URL",
+    group: "daily",
+    pain: "The s3:// URI, the ARN or a presigned link. Again.",
+    fix: "Each is one click in the object inspector.",
+    instead: "aws s3 presign s3://b/key --expires-in 900",
+    shot: "inspector",
+    view: { cx: 50, cy: 21, w: 100 },
+    box: { x: 48.58, y: 32.0, w: 25.83, h: 3.14 },
+    outcome: "Presigned URL, valid 15 minutes",
+  },
+  {
+    id: "auth-doctor",
+    tab: "Debug a 403",
+    group: "daily",
+    pain: "AccessDenied, and no hint which credential failed.",
+    fix: "Auth Doctor walks the credential chain and names the fix.",
+    instead: "aws sts get-caller-identity --profile prod",
+    shot: "authdoctor",
+    view: { cx: 50, cy: 72, w: 100 },
+    box: { x: 5.92, y: 67.85, w: 88.15, h: 11.42 },
+    outcome: "The fix: sign in with SSO again",
   },
 ];
 
@@ -213,6 +212,8 @@ export function usePainRotation(ref: RefObject<HTMLElement | null>) {
     next: () => setI((v) => (v + 1) % PAINS.length),
     select: (n: number) => {
       setI(n);
+      // Choosing a tab is the visitor taking over, so the slides stop advancing.
+      setStopped(true);
       sendGAEvent("event", "wow_selected", { wow: PAINS[n].id });
     },
     toggle: () => setStopped((s) => !s),
@@ -226,25 +227,81 @@ export function usePainRotation(ref: RefObject<HTMLElement | null>) {
 }
 
 /**
- * The headline, the pain and its fix. They change as one block, and every part
- * has a fixed height at every width, so nothing below it ever moves:
- * headline lines never wrap, the pain and the fix each get room for two lines,
- * and the command is one line that truncates.
+ * The jobs, as two rows of tabs. The active tab carries the slide's timer, and
+ * the timer's end is what advances the slides, so text, picture and tab can
+ * never disagree.
+ */
+export function PainTabs({ rotation }: { rotation: PainRotation }) {
+  const { i, auto, running, next, select } = rotation;
+  return (
+    <div
+      className="hero-rise flex w-full flex-col gap-2"
+      style={{ animationDelay: "120ms" }}
+      role="group"
+      aria-label="Choose a job"
+    >
+      {PAIN_GROUPS.map((g) => (
+        <div key={g.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="w-full text-xs font-medium text-muted-foreground sm:w-[7.5rem] sm:text-[13px]">
+            {g.label}
+          </span>
+          <div className="glass-control inline-flex max-w-full flex-wrap rounded-3xl p-[3px] sm:rounded-full">
+            {PAINS.map((p, n) => {
+              if (p.group !== g.id) return null;
+              const active = n === i;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => select(n)}
+                  className={cn(
+                    "relative h-11 overflow-hidden rounded-full px-3.5 text-[13px] font-semibold transition-colors sm:h-10 sm:text-sm",
+                    active
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {p.tab}
+                  {active && auto && (
+                    <span
+                      key={p.id}
+                      aria-hidden
+                      onAnimationEnd={next}
+                      className="absolute inset-x-3.5 bottom-1.5 h-0.5 origin-left rounded-full bg-primary"
+                      style={{
+                        animation: `wow-progress ${SLIDE_MS}ms linear forwards`,
+                        animationPlayState: running ? "running" : "paused",
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The pain and its fix for the chosen job. Every part has a fixed height at
+ * every width, so the picture under it never moves: the pain and the fix each
+ * get room for two lines, and the command is one line that truncates.
  */
 export function PainCopy({ rotation }: { rotation: PainRotation }) {
   const { i, moving } = rotation;
   const p = PAINS[i];
-  const [first, second] = p.headline;
-  const plain = second.endsWith(p.accent) ? second.slice(0, -p.accent.length) : second;
-  const row = "flex items-start justify-center gap-2.5 text-left sm:gap-3 lg:justify-start";
+  const row = "flex items-start gap-2.5 text-left sm:gap-3";
   const dot = "mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full";
   return (
-    <div className="hero-rise mt-5 w-full" style={{ animationDelay: "60ms" }}>
-      {/* Every pain is in the page for search engines and screen readers. */}
+    <div className="hero-rise mt-4 w-full" style={{ animationDelay: "160ms" }}>
+      {/* Every job is in the page for search engines and screen readers. */}
       <ul className="sr-only">
         {PAINS.map((x) => (
           <li key={x.id}>
-            {x.headline.join(" ")} {x.pain} {x.fix} Instead of: {x.instead}
+            {x.tab}: {x.pain} {x.fix} Instead of: {x.instead}
           </li>
         ))}
       </ul>
@@ -256,35 +313,28 @@ export function PainCopy({ rotation }: { rotation: PainRotation }) {
           exit={moving ? { opacity: 0, transition: { duration: 0.12 } } : undefined}
           transition={{ duration: 0.35, ease: EASE_OUT }}
         >
-          <h1 className="whitespace-nowrap text-[clamp(1.5rem,7.4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.045em] lg:text-[2.5rem] xl:text-[3.25rem]">
-            <span className="text-gradient block">{first}</span>
-            <span className="block pb-1">
-              <span className="text-gradient">{plain}</span>
-              {plain !== second && <span className="text-gradient-brand">{p.accent}</span>}
+          <p className={cn(row, "min-h-[3.5rem] text-[17px] font-semibold leading-7 text-foreground sm:text-xl")}>
+            <span className={cn(dot, "bg-destructive/15 text-destructive")}>
+              <X className="h-3 w-3" strokeWidth={3} />
             </span>
-          </h1>
-          {/* max-w-full below sm: w-fit alone sized this to its longest line and pushed it off phones. */}
-          <div className="mx-auto mt-5 w-fit max-w-full sm:max-w-xl lg:mx-0 lg:w-auto">
-            <p className={cn(row, "min-h-[3.5rem] text-[17px] font-semibold leading-7 text-foreground sm:text-xl")}>
-              <span className={cn(dot, "bg-destructive/15 text-destructive")}>
-                <X className="h-3 w-3" strokeWidth={3} />
-              </span>
-              <span>{p.pain}</span>
-            </p>
-            <p className={cn(row, "mt-2 min-h-[3.5rem] text-base leading-7 text-muted-foreground sm:text-lg")}>
-              <span className={cn(dot, "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400")}>
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
-              <span>{p.fix}</span>
-            </p>
-            {/* The command this replaces. One line, cut with an ellipsis if the screen is narrow. */}
-            <p className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground lg:justify-start">
-              <span className="shrink-0">Instead of</span>
-              <code className="min-w-0 truncate rounded-md border border-border bg-foreground/[0.04] px-2 py-1 font-mono text-[12px] text-foreground/80 sm:text-[13px]">
-                {p.instead}
-              </code>
-            </p>
-          </div>
+            <span>{p.pain}</span>
+          </p>
+          <p className={cn(row, "mt-1 min-h-[3.5rem] text-base leading-7 text-muted-foreground sm:text-lg")}>
+            <span className={cn(dot, "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400")}>
+              <Check className="h-3 w-3" strokeWidth={3} />
+            </span>
+            <span>{p.fix}</span>
+          </p>
+          {/* The command this replaces. One line, cut with an ellipsis if the screen is narrow. */}
+          <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="shrink-0">Instead of</span>
+            <code className="min-w-0 truncate rounded-md border border-border bg-foreground/[0.04] px-2 py-1 font-mono text-[12px] text-foreground/80 sm:text-[13px]">
+              {p.instead}
+            </code>
+            {p.aws && (
+              <span className="shrink-0 rounded-md bg-foreground/[0.06] px-2 py-1 font-medium">AWS connections only</span>
+            )}
+          </p>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -390,12 +440,12 @@ function Slide({ pain, state, first }: { pain: Pain; state: "rest" | "play" | "s
 
 /** The picture: every slide stays mounted so its screenshot is loaded before its turn. */
 export function PainStage({ rotation }: { rotation: PainRotation }) {
-  const { i, moving, ready, auto, running, stopped, calm, next, select, toggle } = rotation;
+  const { i, moving, ready, stopped, calm, toggle } = rotation;
   const state = (n: number) => (n !== i ? "rest" : !moving ? "still" : ready ? "play" : "still");
   // Before the entrance is over the first slide is shown at rest, without its outcome.
   const outcome = !moving || ready;
   return (
-    <div className="hero-rise relative mx-auto w-full max-w-xl lg:max-w-none" style={{ animationDelay: "200ms" }}>
+    <div className="hero-rise relative mx-auto mt-5 w-full max-w-xl lg:max-w-none" style={{ animationDelay: "200ms" }}>
       <div
         aria-hidden
         className="pointer-events-none absolute -inset-10 -z-10 rounded-[4rem] bg-[conic-gradient(from_180deg_at_50%_50%,hsl(var(--brand-from)/0.3),hsl(var(--brand-to)/0.22),hsl(var(--primary)/0.05),hsl(var(--brand-from)/0.3))] opacity-60 blur-[80px] dark:opacity-80"
@@ -429,60 +479,17 @@ export function PainStage({ rotation }: { rotation: PainRotation }) {
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5" role="group" aria-label="Choose a pain point">
-          {PAINS.map((p, n) => {
-            const active = n === i;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                aria-label={`${n + 1} of ${PAINS.length}: ${p.pain}`}
-                aria-current={active ? "true" : undefined}
-                onClick={() => select(n)}
-                className="group flex h-6 items-center"
-              >
-                <span
-                  className={cn(
-                    "relative block h-1.5 overflow-hidden rounded-full transition-all",
-                    active ? "w-9 bg-primary/25" : "w-1.5 bg-foreground/20 group-hover:bg-foreground/40"
-                  )}
-                >
-                  {active && (
-                    <span
-                      key={p.id}
-                      onAnimationEnd={auto ? next : undefined}
-                      className="absolute inset-0 origin-left bg-primary"
-                      style={
-                        auto
-                          ? {
-                              animation: `wow-progress ${SLIDE_MS}ms linear forwards`,
-                              animationPlayState: running ? "running" : "paused",
-                            }
-                          : undefined
-                      }
-                    />
-                  )}
-                </span>
-              </button>
-            );
-          })}
-          <span className="ml-2 font-mono text-xs tabular-nums text-muted-foreground">
-            {i + 1} / {PAINS.length}
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-muted-foreground/70 sm:inline">Shown with the app&apos;s sample data.</span>
-          {!calm && (
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={stopped ? "Play the slides" : "Pause the slides"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {stopped ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-            </button>
-          )}
-        </div>
+        <span className="text-xs text-muted-foreground/70">Shown with the app&apos;s sample data.</span>
+        {!calm && (
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={stopped ? "Play the slides" : "Pause the slides"}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {stopped ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1,9 +1,12 @@
 # Buckets by ServerlessCreed Trust Center
 
+**Publisher:** ServerlessCreed, Mumbai, India
 **Last reviewed:** 13 October 2026
 **Security contact:** [vidit@serverlesscreed.com](mailto:vidit@serverlesscreed.com)
 
 This page describes the current architecture and assurance posture of Buckets by ServerlessCreed. It is a factual disclosure, not a claim that AWS has approved the product.
+
+Reviewing Buckets for your organization? Start with the [IT review summary](/trust/it-review).
 
 ## Current assurance status
 
@@ -35,7 +38,7 @@ The ServerlessCreed control plane handles sign-in, subscription and entitlement 
 
 ## No telemetry in the desktop app
 
-The Buckets desktop app contains **no analytics, crash-reporting, or usage-tracking SDK**, and it has no setting that turns one on. (Release 2.7.55 and earlier also shipped an unused copy of the `posthog-js` library inside the app package. The app never loaded or called it, and it is removed from the next release.) It does not collect or send information about which features you use, what you click, or which buckets and objects you open to ServerlessCreed or to anyone else. Some features keep records only on your computer: a list of recently inspected objects, a local audit log of changes the app made (with bucket and key names), and, when AI agent access is turned on, a local activity feed of agent requests. These records never leave your device. AWS access keys, secret keys, and session tokens are never sent to ServerlessCreed.
+The Buckets desktop app contains **no analytics, crash-reporting, or usage-tracking SDK**, and it has no setting that turns one on. (Release 2.7.55 and earlier also shipped an unused copy of the `posthog-js` library inside the app package. The app never loaded or called it, and it has since been removed.) It does not collect or send information about which features you use, what you click, or which buckets and objects you open to ServerlessCreed or to anyone else. Some features keep records only on your computer: a list of recently inspected objects, a local audit log of changes the app made (with bucket and key names), and, when AI agent access is turned on, a local activity feed of agent requests. These records never leave your device. AWS access keys, secret keys, and session tokens are never sent to ServerlessCreed.
 
 This statement covers the **desktop app only**. This website uses PostHog and Google Analytics, and Reddit and X/Twitter conversion pixels, as listed under subprocessors below and in the [Privacy Policy](/privacy). PostHog runs only on the website: it is not in the desktop app.
 
@@ -90,7 +93,7 @@ Release checks verify dependency and secret scanning, build integrity, checksums
 
 - **macOS:** the release job must sign the app with a Developer ID and get it notarized before a release can be published.
 - **Windows (Microsoft Store):** the edition at [Microsoft Store](https://apps.microsoft.com/detail/9N62S7QSHBDN) is signed and distributed by Microsoft Store, which also manages its updates. New submissions become available after they pass Store certification.
-- **Windows (direct installer):** the direct installer and portable ZIP are currently **not** Authenticode-signed. Windows may show a SmartScreen warning for them.
+- **Windows (direct installer):** the direct installer and portable ZIP are currently **not** Authenticode-signed. Windows may show a SmartScreen warning for them. The downloads page offers the Microsoft Store edition first and says, next to its link, that the direct installer is not code-signed.
 - **Linux:** packages are not currently signed.
 
 An unsigned artifact is never represented as signed. Customers should install supported releases and compare downloads against the published SHA-256 checksums.

@@ -182,6 +182,64 @@ export const siteConfig = {
     },
   ],
   faqs: [
+    // The questions visitors actually send us come first (December 18, 2026).
+    // Wording rules: docs/MARKETING_CLAIMS_AND_VALIDATION.md.
+    {
+      question: "I already use the AWS CLI. When would I open Buckets?",
+      answer: (
+        <span>
+          When the job is rare, risky or spans buckets: rolling a prefix back past a bad deploy, renaming
+          thousands of objects, finding which bucket holds a key, or working out which credential caused a 403.
+          For scripts and pipelines, keep the CLI. Buckets reads the same AWS profiles, so the two sit side by
+          side.
+        </span>
+      ),
+    },
+    {
+      question: "Why pay when free S3 browsers exist?",
+      answer: (
+        <span>
+          For browsing, uploading and downloading, a free browser is enough. Buckets is paid for what comes
+          after browsing: a point-in-time restore you review before it runs, renames that show their cost first,
+          cost findings with a drafted lifecycle fix on AWS, and AI agent access where every write waits for
+          your approval. Try it for 14 days without a card. If none of those come up, stay with the free tool.
+        </span>
+      ),
+    },
+    {
+      question: "Can my IT team review Buckets before I install it?",
+      answer: (
+        <span>
+          Yes. The{" "}
+          <a href="/trust/it-review" className="underline hover:text-foreground">
+            IT review summary
+          </a>{" "}
+          says who publishes Buckets, how each build is signed, what the app connects to and stores, and what it
+          does not have yet. The{" "}
+          <a href="/trust" className="underline hover:text-foreground">
+            Trust Center
+          </a>{" "}
+          has the full detail.
+        </span>
+      ),
+    },
+    {
+      question: "Which storage providers does Buckets work with?",
+      answer: (
+        <span>
+          Amazon S3, plus presets for {joinNames(COMPATIBLE_PROVIDERS.map((p) => p.name))}. Any other service
+          that speaks the S3 API connects as a custom endpoint. See{" "}
+          <a href="/s3-compatible" className="underline hover:text-foreground">
+            what each provider supports
+          </a>
+          .
+        </span>
+      ),
+    },
+    {
+      question: "Do all features work with every S3-compatible provider?",
+      answer: <span>No, and Buckets tells you which. Everyday work uses only standard S3 calls: browsing, transfers, previews, edit in place, Finder drives (Explorer drives with the direct Windows installer) and AI agent access. {EVERYWHERE_NOTE} Bucket settings follow what each provider documents; Buckets hides one the provider lacks instead of letting it fail, and marks undocumented ones Untested. Time Travel needs versioning, and Drop Zones need browser form uploads, which Cloudflare R2 and Backblaze B2 do not accept. Tools built on AWS services, such as IAM Identity Center sign-in, Cost Explorer, CloudFront, Lambda and Athena, need an AWS connection.</span>,
+    },
     {
       question: "What is the Tables + Buckets Suite?",
       answer: (
@@ -248,23 +306,6 @@ export const siteConfig = {
     {
       question: "Are inventory search and cost estimates live AWS data?",
       answer: <span>The local search index reflects the S3 Inventory report you last imported. Local index queries do not list objects in S3, but creating and importing reports can incur AWS charges. Storage estimates use bucket size and Standard-tier pricing; they are not a full bill. Cost Explorer data has its own reporting delay and requires permissions; bucket attribution also depends on cost-allocation tags.</span>,
-    },
-    {
-      question: "Which storage providers does Buckets work with?",
-      answer: (
-        <span>
-          Amazon S3, plus presets for {joinNames(COMPATIBLE_PROVIDERS.map((p) => p.name))}. Any other service
-          that speaks the S3 API connects as a custom endpoint. See{" "}
-          <a href="/s3-compatible" className="underline hover:text-foreground">
-            what each provider supports
-          </a>
-          .
-        </span>
-      ),
-    },
-    {
-      question: "Do all features work with every S3-compatible provider?",
-      answer: <span>No, and Buckets tells you which. Everyday work uses only standard S3 calls: browsing, transfers, previews, edit in place, Finder and Explorer drives and AI agent access. {EVERYWHERE_NOTE} Bucket settings follow what each provider documents; Buckets hides one the provider lacks instead of letting it fail, and marks undocumented ones Untested. Time Travel needs versioning, and Drop Zones need browser form uploads, which Cloudflare R2 and Backblaze B2 do not accept. Tools built on AWS services, such as IAM Identity Center sign-in, Cost Explorer, CloudFront, Lambda and Athena, need an AWS connection.</span>,
     },
     {
       question: "Is Buckets suitable for beginners using S3?",

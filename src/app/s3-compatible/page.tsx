@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "Do all Buckets features work with Cloudflare R2, Backblaze B2 or MinIO?",
-    a: `Everyday work uses only standard S3 calls: browsing, uploads and downloads, previews, edit in place, Finder and Explorer drives and AI agent access. ${EVERYWHERE_NOTE} Bucket settings follow what each provider documents, so a setting the provider lacks is hidden instead of failing. Two features need more than that: Time Travel needs versioning, and Drop Zones need browser form uploads, which Cloudflare R2 and Backblaze B2 do not accept. Tools built on AWS services need an AWS connection: ${AWS_ONLY.slice(0, 5).join(", ")}.`,
+    a: `Everyday work uses only standard S3 calls: browsing, uploads and downloads, previews, edit in place, Finder drives (Explorer drives with the direct Windows installer) and AI agent access. ${EVERYWHERE_NOTE} Bucket settings follow what each provider documents, so a setting the provider lacks is hidden instead of failing. Two features need more than that: Time Travel needs versioning, and Drop Zones need browser form uploads, which Cloudflare R2 and Backblaze B2 do not accept. Tools built on AWS services need an AWS connection: ${AWS_ONLY.slice(0, 5).join(", ")}.`,
   },
   {
     q: "How do I connect Cloudflare R2?",

@@ -12,7 +12,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import Link from "next/link";
 import { ArrowRight, Check, Link2, Lock, MonitorSmartphone, Sparkles, Zap } from "lucide-react";
@@ -22,7 +22,7 @@ import { WatchFilmButton } from "@/components/film";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { GlassButton } from "@/components/liquid-glass";
 import { ProductShot } from "@/components/product-shot";
-import { PAINS, PainCopy, PainStage, usePainRotation } from "@/components/sections/hero-pains";
+import { PAINS, PainCopy, PainStage, PainTabs, usePainRotation } from "@/components/sections/hero-pains";
 import { EASE_OUT, SPRING, useCalm } from "@/lib/motion";
 import { FEATURED_NAMES, MORE_COUNT } from "@/lib/providers";
 import { cn } from "@/lib/utils";
@@ -30,9 +30,11 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/config";
 
 /* ------------------------------------------------------------------ */
-/* First screen. A visitor decides in about five seconds, so this      */
-/* holds one button and one pain at a time: its headline, the pain,    */
-/* the fix and a short move on the real screenshot (hero-pains.tsx).   */
+/* First screen. A visitor decides in about five seconds, so the       */
+/* headline is fixed and says what Buckets is for. Left: the claim,    */
+/* one button, and what trying it costs and risks. Right: six jobs as  */
+/* tabs, each with its pain, its fix and a short move on the real      */
+/* screenshot (hero-pains.tsx).                                        */
 /*                                                                     */
 /* Copy rules are in docs/MARKETING_CLAIMS_AND_VALIDATION.md.          */
 /* ------------------------------------------------------------------ */
@@ -40,70 +42,194 @@ const priceOf = (tier: string) => siteConfig.pricing.find((p) => p.tier === tier
 
 function HeroEyebrow() {
   return (
-    <>
-      <p
-        className="hero-rise inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-medium text-muted-foreground lg:justify-start"
-        style={{ animationDelay: "0ms" }}
-      >
-        <span className="font-semibold text-foreground">Buckets</span>
-        <span aria-hidden className="h-1 w-1 rounded-full bg-muted-foreground/40" />
-        <span>The S3 desktop client for developers</span>
-        <span aria-hidden className="inline-flex items-center gap-1.5 pl-0.5">
-          <FaApple className="h-4 w-4" />
-          <FaWindows className="h-3.5 w-3.5" />
-          <FaLinux className="h-4 w-4" />
+    <p
+      className="hero-rise inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-medium text-muted-foreground lg:justify-start"
+      style={{ animationDelay: "0ms" }}
+    >
+      <span className="font-semibold text-foreground">Buckets</span>
+      <span aria-hidden className="h-1 w-1 rounded-full bg-muted-foreground/40" />
+      <span>The S3 desktop client for developers</span>
+      <span aria-hidden className="inline-flex items-center gap-1.5 pl-0.5">
+        <FaApple className="h-4 w-4" />
+        <FaWindows className="h-3.5 w-3.5" />
+        <FaLinux className="h-4 w-4" />
+      </span>
+      <span className="sr-only">for macOS, Windows and Linux</span>
+    </p>
+  );
+}
+
+/**
+ * The one claim that never changes (owner decision, December 18, 2026; rules in
+ * docs/MARKETING_CLAIMS_AND_VALIDATION.md). Each line stays on one line at
+ * every width: measured on the live page, the longer one is 516 px at the
+ * largest size and 248 px at the smallest.
+ */
+function HeroHeadline() {
+  return (
+    <div className="hero-rise mt-5 w-full" style={{ animationDelay: "60ms" }}>
+      <h1 className="whitespace-nowrap text-[clamp(1.5rem,7.4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.045em] lg:text-[2.5rem] xl:text-[3.25rem]">
+        <span className="text-gradient block">The S3 jobs you&apos;d script,</span>
+        <span className="block pb-1">
+          <span className="text-gradient">with a </span>
+          <span className="text-gradient-brand">review step.</span>
         </span>
-        <span className="sr-only">for macOS, Windows and Linux</span>
+      </h1>
+      <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg lg:mx-0">
+        Find a key across every bucket, debug a 403, roll back a bad deploy. Before a restore, a rename or a
+        lifecycle fix runs, you see the plan.
       </p>
-      {/* The one claim that never changes. Wording is the owner's
-          (see docs/MARKETING_CLAIMS_AND_VALIDATION.md). */}
-      <p
-        className="hero-rise mt-2 text-[15px] font-semibold leading-6 text-foreground sm:text-base"
-        style={{ animationDelay: "30ms" }}
+    </div>
+  );
+}
+
+/* The visitor's system. Known only on the client, so the server and the first
+   client render both use null and the label settles after hydration. */
+type OS = "mac" | "windows" | "linux" | "phone";
+const noopSubscribe = () => () => {};
+function detectOS(): OS | null {
+  const ua = navigator.userAgent;
+  // iPadOS reports itself as a Mac; touch points tell the two apart.
+  if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "phone";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
+  if (/Windows/i.test(ua)) return "windows";
+  if (/Linux|X11/i.test(ua)) return "linux";
+  return null;
+}
+function useOS() {
+  return useSyncExternalStore(noopSubscribe, detectOS, () => null);
+}
+
+const DOWNLOAD_LABEL: Record<OS, string> = {
+  mac: "Download for macOS",
+  windows: "Download for Windows",
+  linux: "Download for Linux",
+  phone: "Download free trial",
+};
+// The same commands as the downloads page (src/app/downloads/page.tsx). Change both together.
+const INSTALL_COMMAND: Partial<Record<OS, string>> = {
+  mac: "brew install --cask proton0210/tap/buckets",
+  windows: "winget install 9N62S7QSHBDN --source msstore",
+};
+
+/** Buckets runs on a computer, so a phone visitor sends the link to theirs. Nothing is collected. */
+function sendLinkToComputer() {
+  const url = `${siteConfig.url}/downloads`;
+  sendGAEvent("event", "hero_send_link_clicked", {});
+  if (typeof navigator.share === "function") {
+    navigator.share({ title: "Buckets", text: "Buckets for macOS, Windows and Linux", url }).catch(() => {});
+    return;
+  }
+  window.location.href = `mailto:?subject=${encodeURIComponent("Buckets download link")}&body=${encodeURIComponent(url)}`;
+}
+
+/*
+ * What a careful visitor needs before installing an app that will hold their
+ * keys: that the worst case is bounded by things they control, and that they
+ * can check our claims without us. Each line is a fact from the downloads
+ * page, the Trust Center or the desktop guide; see the claims doc before
+ * changing one.
+ */
+const TRUST_STEPS = [
+  { title: "Install.", body: "From the Microsoft Store, Homebrew or winget. No signup, no card." },
+  {
+    title: "Start read-only.",
+    body: "Turn on read-only for a profile if you like. Buckets can only do what your keys allow, and they stay on your machine.",
+  },
+  { title: "See the plan first.", body: "A restore, a rename or a lifecycle fix shows what it will do before it runs." },
+];
+
+function TrustSteps() {
+  return (
+    <div className="surface w-full max-w-xl rounded-2xl p-4 text-left sm:p-5">
+      <p className="text-sm font-semibold text-foreground">Try it without having to trust us</p>
+      <ol className="mt-3 space-y-2.5">
+        {TRUST_STEPS.map(({ title, body }, n) => (
+          <li key={title} className="flex gap-3 text-sm leading-6">
+            <span
+              aria-hidden
+              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] font-semibold text-background"
+            >
+              {n + 1}
+            </span>
+            <span>
+              <span className="font-semibold text-foreground">{title}</span>{" "}
+              <span className="text-muted-foreground">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <Link
+        href="/trust"
+        onClick={() => sendGAEvent("event", "hero_trust_clicked", {})}
+        className="mt-3 inline-block text-sm font-medium text-foreground underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary"
       >
-        More productive than the CLI
-      </p>
-    </>
+        Check it yourself: every connection Buckets makes
+      </Link>
+    </div>
   );
 }
 
 function HeroCTA({ slide }: { slide: string }) {
+  const os = useOS();
   const yearly = priceOf("yearly");
   const lifetime = priceOf("lifetime");
-  const facts = [
-    { icon: Lock, text: "Your AWS profiles or any S3 endpoint" },
-    ...(yearly && lifetime ? [{ icon: Zap, text: `${yearly} a year or ${lifetime} once` }] : []),
-    { icon: Check, text: "14-day full trial, no card" },
-  ];
+  const install = os ? INSTALL_COMMAND[os] : undefined;
   return (
-    <div className="hero-rise mt-6 flex flex-col items-center gap-6 lg:items-start" style={{ animationDelay: "400ms" }}>
+    <div className="hero-rise mt-6 flex w-full flex-col items-center gap-5 lg:items-start" style={{ animationDelay: "400ms" }}>
       <div className="flex w-full flex-col items-center gap-x-5 gap-y-3 sm:w-auto sm:flex-row">
         {/* Liquid glass (WebGL2); falls back to a plain copper pill without it. */}
-        <GlassButton asChild size="lg" material="tinted" className="w-full bg-primary text-base text-primary-foreground sm:w-auto">
-          <Link
-            href="/downloads"
-            onClick={() => sendGAEvent("event", "hero_download_clicked", { wow: slide })}
-            className="group relative"
+        {os === "phone" ? (
+          <GlassButton
+            size="lg"
+            material="tinted"
+            onClick={sendLinkToComputer}
+            className="w-full bg-primary text-base text-primary-foreground sm:w-auto"
           >
-            <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-              <span className="absolute inset-y-0 -left-1/2 w-1/2 animate-shine-once bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine" />
-            </span>
-            Download free trial
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </GlassButton>
+            Send the link to my computer
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </GlassButton>
+        ) : (
+          <GlassButton asChild size="lg" material="tinted" className="w-full bg-primary text-base text-primary-foreground sm:w-auto">
+            <Link
+              href="/downloads"
+              onClick={() => sendGAEvent("event", "hero_download_clicked", { wow: slide, os: os ?? "unknown" })}
+              className="group relative"
+            >
+              <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                <span className="absolute inset-y-0 -left-1/2 w-1/2 animate-shine-once bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shine" />
+              </span>
+              {os ? DOWNLOAD_LABEL[os] : "Download free trial"}
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </GlassButton>
+        )}
         {/* The film is the second choice, so it reads as a link, not a button. */}
         <WatchFilmButton className="h-10 w-auto gap-2.5 border-0 bg-transparent pl-0 pr-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground" />
       </div>
-      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground lg:justify-start">
-        {facts.map(({ icon: Icon, text }) => (
-          <li key={text} className="inline-flex items-center gap-1.5">
-            <Icon className="h-3.5 w-3.5 shrink-0" />
-            {text}
-          </li>
-        ))}
-      </ul>
+      <div className="-mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground lg:justify-start">
+        <span>
+          Free for 14 days, no card.{yearly && lifetime ? ` Then ${yearly} a year or ${lifetime} once.` : ""}
+        </span>
+        {install && (
+          <code className="select-all rounded-md border border-border bg-foreground/[0.04] px-2 py-1 font-mono text-[12px] text-foreground/80 sm:text-[13px]">
+            {install}
+          </code>
+        )}
+      </div>
+      <TrustSteps />
       <WorksWith />
+      {/* Said plainly, because CLI users ask: Buckets does not replace what they have scripted. */}
+      <p className="-mt-2 max-w-xl text-center text-sm leading-6 text-muted-foreground lg:text-left">
+        Already scripted it? Keep the CLI. Buckets is for the jobs you haven&apos;t.{" "}
+        <Link
+          href="/#why"
+          onClick={() => sendGAEvent("event", "hero_why_clicked", {})}
+          className="font-medium text-foreground underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary"
+        >
+          See when it&apos;s worth it
+        </Link>
+      </p>
     </div>
   );
 }
@@ -115,7 +241,7 @@ function HeroCTA({ slide }: { slide: string }) {
  */
 function WorksWith() {
   return (
-    <p className="-mt-2 max-w-xl text-center text-sm leading-6 text-muted-foreground lg:text-left">
+    <p className="max-w-xl text-center text-sm leading-6 text-muted-foreground lg:text-left">
       <span className="font-medium text-foreground">Amazon S3</span>, plus presets for{" "}
       <span className="font-medium text-foreground">{FEATURED_NAMES.join(", ")}</span> and{" "}
       <Link
@@ -417,10 +543,14 @@ export default function Hero() {
         >
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <HeroEyebrow />
-            <PainCopy rotation={rotation} />
+            <HeroHeadline />
             <HeroCTA slide={PAINS[rotation.i].id} />
           </div>
-          <PainStage rotation={rotation} />
+          <div className="mx-auto flex w-full min-w-0 max-w-xl flex-col lg:max-w-none">
+            <PainTabs rotation={rotation} />
+            <PainCopy rotation={rotation} />
+            <PainStage rotation={rotation} />
+          </div>
         </div>
       </div>
     </section>

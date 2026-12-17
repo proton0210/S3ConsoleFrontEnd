@@ -11,6 +11,7 @@ const publicRoutes = [
   "/marketplace-eula",
   "/marketplace",
   "/trust",
+  "/trust/(.*)",
   "/refund-policy",
   "/downloads(.*)",
   "/pricing",

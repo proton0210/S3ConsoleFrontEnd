@@ -11,6 +11,7 @@ import Providers from "@/components/sections/providers";
 import Security from "@/components/sections/security";
 import Tour from "@/components/sections/tour";
 import WhatsNew from "@/components/sections/whats-new";
+import WhyNot from "@/components/sections/why-not";
 import Workflow from "@/components/sections/workflow";
 import { MotionProvider } from "@/components/motion-provider";
 import { StructuredData } from "@/components/structured-data";
@@ -51,6 +52,7 @@ export default function Home() {
         <StructuredData type="video" data={filmSchema} />
         <Header />
         <Hero />
+        <WhyNot />
         <HeroShowcase />
         <Providers />
         <FilmSection />

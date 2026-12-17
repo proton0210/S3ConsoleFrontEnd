@@ -91,7 +91,6 @@ const OS_LABELS: Record<DetectedOS, string> = {
 // Partner Center product identities are permanent and public. Keeping the
 // canonical URL in source prevents a missing deployment variable from sending
 // Windows customers to a stale "coming soon" state after Store publication.
-const windowsInstallerUrl = "https://s3consolewindows.s3.ap-south-1.amazonaws.com/latest/Buckets-windows-x64.exe";
 // Every release since 2.8.9 promotes both macOS builds to these aliases.
 const MAC_DOWNLOADS = {
   arm64: { url: "https://s3consolemac.s3.us-east-1.amazonaws.com/latest/Buckets-mac-arm64.zip", file: "Buckets-mac-arm64.zip" },
@@ -99,11 +98,18 @@ const MAC_DOWNLOADS = {
 } as const;
 type MacArch = keyof typeof MAC_DOWNLOADS;
 
-// Package-manager installs. Homebrew and Scoop are published automatically by
-// the release workflow; winget installs the Microsoft Store listing.
+// Windows has two editions, and they differ (desktop: cloudFilesBridge.ts and
+// electron-builder.store.cjs). The Microsoft Store edition is signed by
+// Microsoft and is the default. Explorer drives and the bundled rclone are
+// only in the direct installer, which is not Authenticode-signed, so it is
+// offered once, below the Store, with that said next to the link. Do not make
+// it the default or drop the label (check:trust-center enforces the label).
+const windowsInstallerUrl = "https://s3consolewindows.s3.ap-south-1.amazonaws.com/latest/Buckets-windows-x64.exe";
+// Package-manager installs. Homebrew is published automatically by the release
+// workflow; winget installs the Microsoft Store listing. Scoop is left out: it
+// installs the unsigned direct build without saying so.
 const PACKAGE_MANAGER_INSTALLS = [
   { label: "macOS (Homebrew)", command: "brew install --cask proton0210/tap/buckets" },
-  { label: "Windows (Scoop)", command: "scoop bucket add proton0210 https://github.com/proton0210/scoop-bucket; scoop install proton0210/buckets" },
   { label: "Windows (winget, Microsoft Store)", command: "winget install 9N62S7QSHBDN --source msstore" },
 ] as const;
 
@@ -562,7 +568,7 @@ export default function DownloadsPage() {
             </div>
 
             <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-muted-foreground">
-              Install Buckets for Windows through the{" "}
+              Buckets for Windows installs from the{" "}
               <a
                 href={windowsStoreUrl}
                 target="_blank"
@@ -571,11 +577,30 @@ export default function DownloadsPage() {
                 className="underline underline-offset-2 hover:text-foreground"
               >
                 Microsoft Store
-              </a>{" "}
-              for Store-managed updates, or{" "}
-              <a href={windowsInstallerUrl} className="underline underline-offset-2 hover:text-foreground">download the Windows installer (.exe, x64)</a>.
-              {" "}For details on credential storage, data handling, and current security assurance, see our{" "}
-              <Link href="/trust" className="underline underline-offset-2 hover:text-foreground">Trust Center</Link>.
+              </a>
+              , which signs it and manages its updates. Want a bucket as a drive in Explorer? That is only in the{" "}
+              <a
+                href={windowsInstallerUrl}
+                onClick={() =>
+                  track("download_clicked", {
+                    product: APP_ID,
+                    os: "Windows",
+                    arch: "x64",
+                    format: "exe",
+                    release_channel: "latest",
+                    location: "downloads_page",
+                  })
+                }
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                direct installer (.exe, x64)
+              </a>
+              , which is not code-signed yet, so Windows shows a SmartScreen prompt. The macOS builds are signed with
+              a Developer ID and notarized by Apple. Linux packages are not signed yet. For what the app stores and connects to, see
+              the{" "}
+              <Link href="/trust" className="underline underline-offset-2 hover:text-foreground">Trust Center</Link>, or
+              send your IT team the{" "}
+              <Link href="/trust/it-review" className="underline underline-offset-2 hover:text-foreground">review summary</Link>.
             </p>
 
             {/* Package managers */}

@@ -61,6 +61,7 @@ const NAV = [
       { label: "Refunds", href: "/refund-policy" },
       { label: "EULA", href: "/eula" },
       { label: "Trust Center", href: "/trust" },
+      { label: "IT review", href: "/trust/it-review" },
       { label: "Marketplace EULA", href: "/marketplace-eula" },
     ],
   },
