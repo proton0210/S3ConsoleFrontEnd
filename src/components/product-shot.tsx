@@ -18,6 +18,10 @@ import { cn } from "@/lib/utils";
  * its Liquid Glass look ("Light glass" setting), same sample data, 2x. Sizes
  * are unchanged except profiles and palette. The capture scripts are in
  * "Claude outputs/site-shots-2026-12-13/new/capture".
+ *
+ * "crosstransfer" was added on 18 Dec 2026 with the same harness, build
+ * (13 Dec renderer; the transfer dialog last changed on 25 Oct) and sample
+ * data. Its preflight lines use the texts crossProfileTransferService writes.
  */
 export const PRODUCT_SHOTS = {
   workspace: {
@@ -80,6 +84,11 @@ export const PRODUCT_SHOTS = {
     w: 1024,
     h: 2300,
     alt: "Buckets Transfers panel with an 8.8 GB video upload in progress, a 5.6 GB ZIP download of 1,284 objects, a Glacier restore request, a failed upload with an AccessDenied error, a paused folder move and a checksum-verified download",
+  },
+  crosstransfer: {
+    w: 2048,
+    h: 1664,
+    alt: "Buckets bucket and cross-profile transfer dialog after its preflight: six passed checks for the source and destination AWS accounts, bucket access and a sample read, the selected route Direct inside AWS, a cross-account note, and the Review cost and start button",
   },
   foldermove: {
     w: 1344,

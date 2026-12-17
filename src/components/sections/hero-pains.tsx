@@ -134,16 +134,22 @@ export const PAINS: Pain[] = [
     outcome: "6 results across 4 buckets",
   },
   {
-    id: "presign",
-    tab: "Presign a URL",
+    // Replaced the presign slide (December 18, 2026): presigning is one CLI
+    // command, which made the CLI user's case for him. This is the move review
+    // from "Bucket and cross-profile transfer": the preflight has checked both
+    // accounts and chosen the route, and the click is on "Review cost and
+    // start". Both sides are AWS here; do not word this slide as a move
+    // between storage providers, which is not verified.
+    id: "transfers",
+    tab: "Move between buckets",
     group: "daily",
-    pain: "The s3:// URI, the ARN or a presigned link. Again.",
-    fix: "Each is one click in the object inspector.",
-    instead: "aws s3 presign s3://b/key --expires-in 900",
-    shot: "inspector",
-    view: { cx: 50, cy: 21, w: 100 },
-    box: { x: 48.58, y: 32.0, w: 25.83, h: 3.14 },
-    outcome: "Presigned URL, valid 15 minutes",
+    pain: "A prefix has to move to a bucket in another account.",
+    fix: "Both accounts are checked first. Nothing is deleted until its copy is verified.",
+    instead: "aws s3 sync s3://a/2025/ s3://b/archive/ --profile data",
+    shot: "crosstransfer",
+    view: { cx: 50, cy: 62, w: 95 },
+    box: { x: 77.84, y: 90.5, w: 17.76, h: 4.09 },
+    outcome: "6 checks passed on both accounts",
   },
   {
     id: "auth-doctor",
@@ -242,10 +248,10 @@ export function PainTabs({ rotation }: { rotation: PainRotation }) {
     >
       {PAIN_GROUPS.map((g) => (
         <div key={g.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="w-full text-xs font-medium text-muted-foreground sm:w-[7.5rem] sm:text-[13px]">
-            {g.label}
-          </span>
-          <div className="glass-control inline-flex max-w-full flex-wrap rounded-3xl p-[3px] sm:rounded-full">
+          {/* The label sits above its row at every width, so both rows line up
+              whatever the tab labels measure. */}
+          <span className="w-full text-xs font-medium text-muted-foreground xl:text-[13px]">{g.label}</span>
+          <div className="glass-control inline-flex max-w-full flex-wrap rounded-3xl p-[3px] xl:rounded-full">
             {PAINS.map((p, n) => {
               if (p.group !== g.id) return null;
               const active = n === i;
@@ -256,7 +262,7 @@ export function PainTabs({ rotation }: { rotation: PainRotation }) {
                   aria-pressed={active}
                   onClick={() => select(n)}
                   className={cn(
-                    "relative h-11 overflow-hidden rounded-full px-3.5 text-[13px] font-semibold transition-colors sm:h-10 sm:text-sm",
+                    "relative h-11 overflow-hidden rounded-full px-3 text-[13px] font-semibold transition-colors sm:h-10 xl:px-3.5 xl:text-sm",
                     active
                       ? "bg-background text-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
@@ -268,7 +274,7 @@ export function PainTabs({ rotation }: { rotation: PainRotation }) {
                       key={p.id}
                       aria-hidden
                       onAnimationEnd={next}
-                      className="absolute inset-x-3.5 bottom-1.5 h-0.5 origin-left rounded-full bg-primary"
+                      className="absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-primary xl:inset-x-3.5"
                       style={{
                         animation: `wow-progress ${SLIDE_MS}ms linear forwards`,
                         animationPlayState: running ? "running" : "paused",
